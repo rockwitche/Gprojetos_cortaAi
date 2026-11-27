@@ -21,7 +21,8 @@ describe('Fotos e lembretes manuais',()=>{
   vi.useFakeTimers();vi.setSystemTime(new Date('2026-11-17T02:50:00Z'));
   try {
    const db:any={user:{findUnique:async()=>({plano:'PROFISSIONAL'})},barbearia:{findMany:async()=>[{id:'shop',mensagemLembrete:'Ola {nome}, {horario}'}]},agendamento:{findMany:vi.fn(async()=>[{id:'a',barbeariaId:'shop',nomeCliente:'Ana',data:'2026-11-17',horario:'00:10',servico:{nome:'Corte'},barbeiro:{nome:'Jose'},barbearia:{nome:'Loja'}}])}};
-   const result=await new AgendamentoService(db).findLembretesPendentes('owner');
+   const result=await new AgendamentoService(db).findLembretesPendentes('owner','profissional');
+   expect(db.agendamento.findMany.mock.calls[0][0].where.barbeiroId).toBe('profissional');
    expect(result[0].mensagemFormatada).toBe('Ola Ana, 00:10');
    expect(db.agendamento.findMany.mock.calls[0][0].where.data.in).toEqual(['2026-11-16','2026-11-17']);
   }finally{vi.useRealTimers();}

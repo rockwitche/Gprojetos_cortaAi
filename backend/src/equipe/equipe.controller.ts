@@ -17,6 +17,7 @@ import {
 } from '@nestjs/common';
 import { IsIn, IsOptional, IsString, Length, Matches } from 'class-validator';
 import type { Request, Response } from 'express';
+import { AgendamentoService } from '../agendamento/agendamento.service';
 import { EquipeService, duracaoSessao } from './equipe.service';
 
 class LoginEquipe {
@@ -47,7 +48,20 @@ export class EquipeGuard implements CanActivate {
 
 @Controller('equipe')
 export class EquipeController {
-  constructor(private equipe: EquipeService) {}
+  constructor(private equipe: EquipeService, private agendaService: AgendamentoService) {}
+
+  @Get('lembretes')
+  @UseGuards(EquipeGuard)
+  @Header('Cache-Control', 'no-store')
+  lembretes(@Req() req: Pedido) {
+    return this.agendaService.findLembretesPendentes(req.profissional.barbearia.ownerId, req.profissional.id);
+  }
+
+  @Put('lembretes/:id/enviado')
+  @UseGuards(EquipeGuard)
+  enviado(@Req() req: Pedido, @Param('id') id: string) {
+    return this.agendaService.marcarLembreteEnviado(id, req.profissional.barbearia.ownerId, req.profissional.id);
+  }
 
   @Post('login')
   @HttpCode(200)

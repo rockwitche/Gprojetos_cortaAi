@@ -79,6 +79,21 @@
           </p>
         }
         @if (aba === 'agenda') {
+          @if (falhaLembretes) { <p role="status">Não foi possível consultar os lembretes. Tentaremos novamente em instantes.</p> }
+          @if (lembretes.length) {
+            <section class="lembretes-equipe">
+              <h3>Lembretes de WhatsApp</h3>
+              <p>Atendimentos nos próximos 30 minutos. Confirme o envio depois de mandar a mensagem.</p>
+              @for (item of lembretes; track item.id) {
+                <article>
+                  <strong>{{ item.horario }} · {{ item.nomeCliente }}</strong>
+                  <p>{{ item.mensagemFormatada }}</p>
+                  <a [href]="linkWhatsApp(item)" target="_blank" rel="noopener noreferrer">Abrir WhatsApp</a>
+                  <button type="button" (click)="confirmarEnvio(item)">Já enviei</button>
+                </article>
+              }
+            </section>
+          }
           @for (h of horarios; track h.id) {
             <article class="atendimento">
               <time class="horario">{{ h.horario }}</time>

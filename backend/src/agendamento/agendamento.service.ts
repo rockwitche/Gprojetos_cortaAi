@@ -502,7 +502,7 @@ export class AgendamentoService {
   }
 
   // Buscar agendamentos que precisam de lembrete (30 min antes)
-  async findLembretesPendentes(ownerId: string): Promise<any[]> {
+  async findLembretesPendentes(ownerId: string, barbeiroId: string): Promise<any[]> {
     await feature(this.prisma,ownerId,'lembretes');
     // Buscar barbearias do dono que têm lembrete ativo
     const barbearias = await this.prisma.barbearia.findMany({
@@ -526,6 +526,7 @@ export class AgendamentoService {
     const agendamentos = await this.prisma.agendamento.findMany({
       where: {
         barbeariaId: { in: barbeariaIds },
+        barbeiroId,
         data: { in: [hoje, localDate(fim)] },
         status: { notIn: ['CANCELADO', 'CONCLUIDO'] },
         lembreteEnviado: false,
@@ -559,27 +560,20 @@ export class AgendamentoService {
           .replace(/{barbeiro}/g, ag.barbeiro.nome);
 
         return {
-          ...ag,
+          id: ag.id, horario: ag.horario, nomeCliente: ag.nomeCliente, telefoneCliente: ag.telefoneCliente,
           mensagemFormatada: mensagem,
         };
       });
   }
 
   // Marcar lembrete como enviado
-  async marcarLembreteEnviado(id: string, ownerId: string) {
-    await feature(this.prisma,ownerId,'lembretes');
-    const agendamento = await this.prisma.agendamento.findUnique({
-      where: { id },
-      include: { barbearia: { select: { ownerId: true } } },
-    });
-    if (!agendamento)
-      throw new NotFoundException('Agendamento não encontrado.');
-    if (agendamento.barbearia.ownerId !== ownerId)
-      throw new ForbiddenException('Sem permissão.');
-
-    return this.prisma.agendamento.update({
-      where: { id },
+  async marcarLembreteEnviado(id: string, ownerId: string, barbeiroId: string) {
+    await feature(this.prisma, ownerId, 'lembretes');
+    const result = await this.prisma.agendamento.updateMany({
+      where: { id, barbeiroId, barbearia: { ownerId, lembreteAtivo: true } },
       data: { lembreteEnviado: true },
     });
+    if (!result.count) throw new NotFoundException('Lembrete não encontrado na sua agenda.');
+    return { ok: true };
   }
 }

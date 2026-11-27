@@ -1,5 +1,16 @@
 @use 'painel';
 
+.lembretes-equipe {
+  padding: 1rem;
+  border: 1px solid #d5dfd7;
+  border-radius: .75rem;
+  background: #f3f8f4;
+  article { border-top: 1px solid #cfdbd1; padding: .8rem 0; }
+  article p { white-space: pre-wrap; overflow-wrap: anywhere; }
+  a, button { display: inline-block; margin: .25rem .75rem .25rem 0; }
+  a { color: #155539; font-weight: 600; }
+}
+
 :host {
   display: block;
   min-height: 100vh;

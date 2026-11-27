@@ -84,7 +84,6 @@ export class DashboardComponent implements OnInit {
 
   obterTituloPaginaAtual(): string {
     if (this.rotaAtiva.includes('/dashboard/barbearias')) return 'Barbearias';
-    if (this.rotaAtiva.includes('/dashboard/agenda')) return 'Agenda';
     if (this.rotaAtiva.includes('/dashboard/clientes')) return 'Clientes';
     if (this.rotaAtiva.includes('/dashboard/planos')) return 'Planos';
     if (this.rotaAtiva.includes('/dashboard/suporte')) return 'Suporte';

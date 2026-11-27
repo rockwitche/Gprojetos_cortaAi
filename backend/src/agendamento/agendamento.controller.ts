@@ -131,13 +131,6 @@ export class AgendamentoController {
     return this.agendamentoService.cancelar(id, user.id);
   }
 
-  // Buscar lembretes pendentes (barbeiro dono)
-  @UseGuards(BarberAuthGuard)
-  @Get('lembretes/pendentes')
-  async lembretesPendentes(@Req() req: Request) {
-    const user = req.user as any;
-    return this.agendamentoService.findLembretesPendentes(user.id);
-  }
 
   // Listar clientes do dono (agrupados por agendamentos)
   @UseGuards(BarberAuthGuard)
@@ -147,11 +140,4 @@ export class AgendamentoController {
     return this.agendamentoService.findClientesByOwner(user.id);
   }
 
-  // Marcar lembrete como enviado
-  @UseGuards(BarberAuthGuard)
-  @Put(':id/lembrete-enviado')
-  async marcarLembreteEnviado(@Param('id') id: string, @Req() req: Request) {
-    const user = req.user as any;
-    return this.agendamentoService.marcarLembreteEnviado(id, user.id);
-  }
 }

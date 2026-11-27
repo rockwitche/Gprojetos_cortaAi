@@ -2,7 +2,9 @@ import { Component, OnInit, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { RouterLink } from '@angular/router';
-import { firstValueFrom } from 'rxjs';
+import { firstValueFrom, timer, switchMap, catchError, of, Subscription } from 'rxjs';
+import { DestroyRef } from '@angular/core';
+interface Lembrete { id: string; horario: string; nomeCliente: string; telefoneCliente: string; mensagemFormatada: string; }
 import { AuthService } from '../../auth/auth.service';
 
 interface Perfil {
@@ -35,6 +37,22 @@ export class EquipeComponent implements OnInit {
   private readonly auth = inject(AuthService);
   private readonly base = '/api/equipe';
   perfil?: Perfil;
+  lembretes: Lembrete[] = [];
+  falhaLembretes = false;
+  private monitor?: Subscription;
+  constructor() { inject(DestroyRef).onDestroy(() => this.monitor?.unsubscribe()); }
+
+  linkWhatsApp(item: Lembrete) {
+    const telefone = item.telefoneCliente.replace(/\D/g, '');
+    return 'https://wa.me/55' + telefone + '?text=' + encodeURIComponent(item.mensagemFormatada);
+  }
+
+  async confirmarEnvio(item: Lembrete) {
+    try {
+      await firstValueFrom(this.http.put(this.base + '/lembretes/' + item.id + '/enviado', {}));
+      this.lembretes = this.lembretes.filter(l => l.id !== item.id);
+    } catch (erro) { this.mostrarErro(erro); }
+  }
   usuario = '';
   senha = '';
   novaSenha = '';
@@ -96,6 +114,17 @@ export class EquipeComponent implements OnInit {
 
   private async carregarPerfil() {
     this.perfil = await firstValueFrom(this.http.get<Perfil>(this.base + '/me'));
+    this.monitor?.unsubscribe();
+    this.monitor = timer(0, 30000).pipe(switchMap(() => this.http.get<Lembrete[]>(this.base + '/lembretes').pipe(
+      catchError((err: HttpErrorResponse) => {
+        this.falhaLembretes = err.status !== 403;
+        if (err.status === 401) this.mostrarErro(err);
+        return of(null);
+      })
+    ))).subscribe(items => {
+      if (items !== null) this.falhaLembretes = false;
+      this.lembretes = items ?? [];
+    });
     await this.abrir('agenda');
   }
 
@@ -158,6 +187,9 @@ export class EquipeComponent implements OnInit {
   }
 
   private limpar() {
+    this.monitor?.unsubscribe();
+    this.lembretes = [];
+    this.falhaLembretes = false;
     this.perfil = undefined;
     this.horarios = [];
     this.clientes = [];

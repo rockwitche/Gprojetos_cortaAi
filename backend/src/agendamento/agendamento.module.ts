@@ -7,5 +7,6 @@ import { PrismaModule } from '../prisma/prisma.module';
   imports: [PrismaModule],
   controllers: [AgendamentoController],
   providers: [AgendamentoService],
+  exports: [AgendamentoService],
 })
 export class AgendamentoModule {}

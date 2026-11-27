@@ -38,12 +38,6 @@
         }
       </a>
 
-      <a routerLink="/dashboard/agenda" class="nav-item" [class.active]="rotaEstaAtiva('/dashboard/agenda')" (click)="fecharMenuMobile()">
-        <i class="fa-solid fa-calendar-days"></i>
-        @if (!menuLateralRecolhido) {
-          <span>Agenda</span>
-        }
-      </a>
 
       <a routerLink="/dashboard/clientes" class="nav-item" [class.active]="rotaEstaAtiva('/dashboard/clientes')" (click)="fecharMenuMobile()">
         <i class="fa-solid fa-users"></i>
@@ -164,10 +158,6 @@
           <button class="action-card" routerLink="/dashboard/barbearias/nova">
             <i class="fa-solid fa-plus"></i>
             <span>Adicionar Barbearia</span>
-          </button>
-          <button class="action-card" routerLink="/dashboard/agenda">
-            <i class="fa-solid fa-calendar-days"></i>
-            <span>Ver Agenda</span>
           </button>
           <button class="action-card" routerLink="/perfil">
             <i class="fa-solid fa-user-pen"></i>

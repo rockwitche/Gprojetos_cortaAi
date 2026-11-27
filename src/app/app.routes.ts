@@ -71,11 +71,6 @@ export const routes: Routes = [
           import('./pages/dashboard/barbearia-form/barbearia-form').then((m) => m.BarbeariaFormComponent),
       },
       {
-        path: 'agenda',
-        loadComponent: () =>
-          import('./pages/dashboard/agenda/agenda').then((m) => m.AgendaComponent),
-      },
-      {
         path: 'planos',
         loadComponent: () => import('./pages/dashboard/planos/planos').then((m) => m.PlanosComponent),
       },
