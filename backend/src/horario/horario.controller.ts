@@ -7,7 +7,7 @@ import {
   UseGuards,
   Req,
 } from '@nestjs/common';
-import { AuthGuard } from '@nestjs/passport';
+import { BarberAuthGuard } from '../auth/guards/barber-auth.guard.js';
 import { HorarioService } from './horario.service.js';
 import type { Request } from 'express';
 
@@ -20,14 +20,14 @@ export class HorarioController {
     return this.horarioService.findByBarbeiro(barbeiroId);
   }
 
-  @UseGuards(AuthGuard('jwt'))
+  @UseGuards(BarberAuthGuard)
   @Put()
   async setHorarios(
     @Param('barbeiroId') barbeiroId: string,
     @Body() body: { horarios: { diaSemana: number; horaInicio: string; horaFim: string; almocoInicio?: string; almocoFim?: string }[] },
     @Req() req: Request,
   ) {
-    const user = req.user as { id: string };
+    const user = req.user as any;
     return this.horarioService.setHorarios(barbeiroId, user.id, body.horarios);
   }
 }

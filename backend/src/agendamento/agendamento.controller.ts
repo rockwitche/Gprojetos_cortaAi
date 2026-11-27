@@ -16,8 +16,8 @@ import { BarberAuthGuard } from '../auth/guards/barber-auth.guard.js';
 import {
   CreateAgendamentoDto,
   ConsultaAgendamentosDto,
-} from './agendamento.dto.js';
-import { AgendamentoService } from './agendamento.service.js';
+} from './agendamento.dto';
+import { AgendamentoService } from './agendamento.service';
 import type { Request } from 'express';
 
 @Controller('agendamentos')

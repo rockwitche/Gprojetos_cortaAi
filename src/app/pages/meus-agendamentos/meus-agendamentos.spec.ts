@@ -25,4 +25,22 @@ describe('Meus agendamentos', () => {
     expect(fixture.nativeElement.textContent).toContain('Pendente');
     http.verify();
   });
+  it('oferece consulta por telefone ao visitante sem redirecionar para login', () => {
+    const fixture = TestBed.createComponent(MeusAgendamentosComponent);
+    const http = TestBed.inject(HttpTestingController);
+    fixture.detectChanges();
+    http.expectOne('/api/agendamentos/meus').flush({}, { status: 401, statusText: 'Unauthorized' });
+    fixture.detectChanges();
+    const input = fixture.nativeElement.querySelector('#telefone-reserva') as HTMLInputElement;
+    input.value = '(89) 99999-0000';
+    input.dispatchEvent(new Event('input'));
+    fixture.nativeElement.querySelector('form').dispatchEvent(new Event('submit', {cancelable: true}));
+    const request = http.expectOne('/api/agendamentos/consultar');
+    expect(request.request.body.telefone).toBe('89999990000');
+    expect(Array.isArray(request.request.body.comprovantes)).toBeTrue();
+    request.flush([]);
+    fixture.detectChanges();
+    expect(fixture.nativeElement.textContent).toContain('0 agendamentos');
+    http.verify();
+  });
 });

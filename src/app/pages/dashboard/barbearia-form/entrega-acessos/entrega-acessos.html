@@ -1,0 +1,66 @@
+<section class="entrega" aria-labelledby="titulo-entrega">
+  <header class="capa">
+    @if (barbearia()) {
+      <p class="loja"><i class="fa-solid fa-store" aria-hidden="true"></i>{{ barbearia() }}</p>
+    }
+    <h1 #titulo id="titulo-entrega" tabindex="-1">Acessos da equipe</h1>
+    <p class="orientacao">Entregue a cada barbeiro as credenciais do seu cartão.</p>
+    <span class="selo" aria-hidden="true"><i class="fa-solid fa-scissors"></i></span>
+  </header>
+
+  <div class="lista">
+    @for (acesso of acessos(); track acesso.usuario) {
+      <article class="cartao" [attr.aria-label]="'Acesso de ' + acesso.nome">
+        <div class="identidade">
+          <span class="avatar" aria-hidden="true">{{ acesso.nome.trim().charAt(0) }}</span>
+          <h2>{{ acesso.nome }}</h2>
+          <button class="copiar" type="button" (click)="copiar(acesso)"
+            [class.copiado]="copiado() === acesso.usuario"
+            [attr.aria-label]="'Copiar acesso de ' + acesso.nome">
+            <i [class]="copiado() === acesso.usuario ? 'fa-solid fa-check' : 'fa-regular fa-copy'" aria-hidden="true"></i>
+            {{ copiado() === acesso.usuario ? 'Copiado' : 'Copiar acesso' }}
+          </button>
+        </div>
+        <dl class="credenciais">
+          <div>
+            <dt>Usuário</dt>
+            <dd><code>{{ acesso.usuario }}</code></dd>
+          </div>
+          <div>
+            <dt>Senha provisória</dt>
+            <dd>
+              @if (senhaVisivel() === acesso.usuario) {
+                <code>{{ acesso.senha }}</code>
+              } @else {
+                <span class="mascara" aria-hidden="true">••••••••</span>
+                <span class="sr-only">Senha oculta</span>
+              }
+              <button type="button" class="revelar" (click)="alternarSenha(acesso.usuario)"
+                [attr.aria-label]="'Mostrar senha de ' + acesso.nome"
+                [attr.aria-pressed]="senhaVisivel() === acesso.usuario"
+                [title]="senhaVisivel() === acesso.usuario ? 'Ocultar senha' : 'Mostrar senha'">
+                <i [class]="senhaVisivel() === acesso.usuario ? 'fa-regular fa-eye-slash' : 'fa-regular fa-eye'" aria-hidden="true"></i>
+              </button>
+            </dd>
+          </div>
+        </dl>
+        <div role="status">
+          @if (copiado() === acesso.usuario) {
+            <span class="sr-only">Acesso de {{ acesso.nome }} copiado.</span>
+          } @else if (falhaNaCopia() === acesso.usuario) {
+            <p class="falha">O navegador bloqueou a cópia. Revele a senha e selecione os dados para copiar manualmente.</p>
+          }
+        </div>
+      </article>
+    }
+  </div>
+
+  <footer>
+    <p><i class="fa-solid fa-key" aria-hidden="true"></i>
+      <span>Em <strong>Entrar → Acesso da equipe</strong>, cada barbeiro escolhe sua senha pessoal.</span>
+    </p>
+    <button type="button" class="concluir" (click)="concluir.emit()">
+      <i class="fa-solid fa-check" aria-hidden="true"></i> Já anotei os acessos
+    </button>
+  </footer>
+</section>

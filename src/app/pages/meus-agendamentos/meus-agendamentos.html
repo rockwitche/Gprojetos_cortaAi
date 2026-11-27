@@ -1,6 +1,7 @@
 <header class="topo">
   <a class="marca" routerLink="/barbearias"><i class="fa-solid fa-scissors" aria-hidden="true"></i> CortaAí</a>
-  <a class="perfil" routerLink="/perfil"><i class="fa-regular fa-user" aria-hidden="true"></i> Meu Perfil</a>
+  @if (visitante) { <a class="perfil" routerLink="/login">Entrar</a> }
+  @else if (consultou) { <a class="perfil" routerLink="/perfil"><i class="fa-regular fa-user" aria-hidden="true"></i> Meu Perfil</a> }
 </header>
 <section class="hero">
   <div class="hero-conteudo">
@@ -15,6 +16,15 @@
   </div>
 </section>
 <main>
+  @if (visitante) {
+    <form class="consulta-visitante" (submit)="$event.preventDefault(); carregar()">
+      <label for="telefone-reserva">Telefone usado na reserva</label>
+      <p>Informe o número com DDD no mesmo navegador em que fez o agendamento.</p>
+      <input #tel id="telefone-reserva" type="tel" autocomplete="tel-national" placeholder="(89) 99999-9999" [disabled]="carregando" (input)="mudarTelefone(tel.value)">
+      <button class="botao" type="submit" [disabled]="carregando || telefone.length < 10 || telefone.length > 11">Consultar reservas</button>
+    </form>
+  }
+  @if (!visitante || consultou || carregando || erro) {
   <div class="titulo-lista"><h2>Suas reservas</h2>
     @if (!carregando && !erro) { <span>{{ agendamentos.length }} agendamento{{ agendamentos.length === 1 ? '' : 's' }}</span> }
   </div>
@@ -38,5 +48,6 @@
         <section class="estado vazio"><div class="estado-icone"><i class="fa-regular fa-calendar-plus" aria-hidden="true"></i></div><span class="sobretitulo">UM TEMPO PARA VOCÊ</span><h2>Seu próximo corte está te esperando</h2><p>Você ainda não tem agendamentos.<br>Encontre sua barbearia e escolha o melhor horário para você.</p><a class="botao" routerLink="/barbearias"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> Buscar barbearias</a></section>
       }
     </div>
+  }
   }
 </main>

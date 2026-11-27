@@ -1,7 +1,18 @@
 import { Routes } from '@angular/router';
+import { barberGuard } from './auth/barber.guard';
+import { sessionGuard } from './auth/session.guard';
 
 export const routes: Routes = [
-  { path: '', pathMatch: 'full', redirectTo: 'barbearias' },
+  { path: 'equipe', loadComponent: () => import('./pages/equipe/equipe').then(m => m.EquipeComponent) },
+  {
+    path: 'meus-agendamentos',
+    loadComponent: () => import('./pages/meus-agendamentos/meus-agendamentos').then(m => m.MeusAgendamentosComponent),
+  },
+  {
+    path: 'auth/google/callback',
+    loadComponent: () => import('./auth/google-callback').then(m => m.GoogleCallbackComponent),
+  },
+  { path: '', pathMatch: 'full', loadComponent: () => import('./pages/inicio/inicio').then(m => m.InicioComponent) },
   {
     path: 'barbearias',
     loadComponent: () => import('./pages/barbearias-busca/barbearias-busca').then(m => m.BarbeariasBuscaComponent),
@@ -16,6 +27,7 @@ export const routes: Routes = [
   },
   {
     path: 'perfil',
+    canActivate: [sessionGuard],
     loadComponent: () => import('./pages/perfil/perfil').then(m => m.PerfilComponent),
   },
   {
@@ -24,17 +36,25 @@ export const routes: Routes = [
       import('./pages/agendar/agendar').then((m) => m.AgendarComponent),
   },
   {
-    path: 'meus-agendamentos',
-    loadComponent: () =>
-      import('./pages/meus-agendamentos/meus-agendamentos').then(
-        (m) => m.MeusAgendamentosComponent,
-      ),
-  },
-  {
     path: 'dashboard',
+    canActivate: [barberGuard],
+    canActivateChild: [barberGuard],
     loadComponent: () =>
       import('./pages/dashboard/dashboard').then((m) => m.DashboardComponent),
     children: [
+      { path: 'suporte', loadComponent: () => import('./pages/dashboard/suporte/suporte').then(m => m.SuporteComponent) },
+      {
+        path: 'clientes',
+        loadComponent: () => import('./pages/dashboard/clientes/clientes').then(m => m.ClientesComponent),
+      },
+      {
+        path: 'planos/pagamento',
+        loadComponent: () => import('./pages/dashboard/pagamento/pagamento').then(m => m.PagamentoComponent),
+      },
+      {
+        path: 'planos/retorno',
+        loadComponent: () => import('./pages/dashboard/pagamento/retorno/retorno').then(m => m.RetornoPagamentoComponent),
+      },
       {
         path: 'barbearias',
         loadComponent: () =>

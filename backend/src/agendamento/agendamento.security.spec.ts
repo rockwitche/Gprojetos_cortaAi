@@ -23,6 +23,7 @@ describe('Disponibilidade por duração', () => {
 
 function fixture() {
   const tx: any = {
+    user: {findUnique:async()=>({plano:'BASICO'})},
     $executeRaw: vi.fn(async () => 1),
     barbearia: {
       findUnique: async () => ({
@@ -73,7 +74,10 @@ describe('Booking security', () => {
   afterEach(() => vi.useRealTimers());
   it('creates a valid booking with a private receipt and only persists its hash', async () => {
     const f = fixture();
-    const result = await f.service.create(input);
+    const result = await f.service.create({ ...input, nomeCliente: undefined });
+    expect(result.agendamento.userId).toBeNull();
+    expect(result.agendamento.servicoId).toBe(input.servicoId);
+    expect(result.agendamento.nomeCliente).toBe('Cliente');
     expect(result.guestAccessToken).toMatch(/^[a-f0-9]{64}$/);
     expect(result.agendamento).not.toHaveProperty('guestTokenHash');
     expect(f.tx.agendamento.create.mock.calls[0][0].data.guestTokenHash).toBe(

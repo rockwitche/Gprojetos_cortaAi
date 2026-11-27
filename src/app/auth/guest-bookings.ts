@@ -44,3 +44,8 @@ export function clearGuestReceipt(agendamentoId: string): void {
   const receipts = readGuestReceipts().filter((item) => item.agendamentoId !== agendamentoId);
   localStorage.setItem(GUEST_BOOKINGS_STORAGE_KEY, JSON.stringify(receipts));
 }
+
+export function getGuestTokens(): string[] {
+  return readGuestReceipts().slice(-100).map(item => item.guestAccessToken)
+    .filter(token => /^[a-f0-9]{64}$/.test(token));
+}

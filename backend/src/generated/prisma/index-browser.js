@@ -169,6 +169,15 @@ exports.Prisma.BarbeariaScalarFieldEnum = {
   updatedAt: 'updatedAt'
 };
 
+exports.Prisma.AcessoEquipeScalarFieldEnum = {
+  barbeiroId: 'barbeiroId',
+  usuario: 'usuario',
+  senhaHash: 'senhaHash',
+  provisoria: 'provisoria',
+  sessaoHash: 'sessaoHash',
+  sessaoExpira: 'sessaoExpira'
+};
+
 exports.Prisma.BarbeiroScalarFieldEnum = {
   id: 'id',
   nome: 'nome',
@@ -186,7 +195,9 @@ exports.Prisma.HorarioDisponivelScalarFieldEnum = {
   horaInicio: 'horaInicio',
   horaFim: 'horaFim',
   almocoInicio: 'almocoInicio',
-  almocoFim: 'almocoFim'
+  almocoFim: 'almocoFim',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
 };
 
 exports.Prisma.ServicoScalarFieldEnum = {
@@ -243,9 +254,17 @@ exports.Plano = exports.$Enums.Plano = {
   PREMIUM: 'PREMIUM'
 };
 
+exports.StatusAgendamento = exports.$Enums.StatusAgendamento = {
+  PENDENTE: 'PENDENTE',
+  CONFIRMADO: 'CONFIRMADO',
+  CONCLUIDO: 'CONCLUIDO',
+  CANCELADO: 'CANCELADO'
+};
+
 exports.Prisma.ModelName = {
   User: 'User',
   Barbearia: 'Barbearia',
+  AcessoEquipe: 'AcessoEquipe',
   Barbeiro: 'Barbeiro',
   HorarioDisponivel: 'HorarioDisponivel',
   Servico: 'Servico',

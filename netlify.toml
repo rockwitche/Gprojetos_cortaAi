@@ -1,0 +1,21 @@
+[build]
+  command = "npm --prefix backend ci && npm --prefix backend run build && npm run build"
+  publish = "dist/BarberBook/browser"
+  functions = "backend/functions"
+
+[build.environment]
+  NODE_VERSION = "24"
+
+[functions]
+  node_bundler = "nft"
+  included_files = ["backend/node_modules/bcrypt/prebuilds/linux-x64/*", "backend/dist/generated/prisma/query_compiler_fast_bg*"]
+
+[[redirects]]
+  from = "/api/*"
+  to = "/.netlify/functions/api"
+  status = 200
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

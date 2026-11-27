@@ -1,7 +1,7 @@
 import { Injectable, Logger } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import * as nodemailer from 'nodemailer';
-import { google } from 'googleapis';
+import { OAuth2Client } from 'google-auth-library';
 
 export interface EmailMessage {
   to: string | string[];
@@ -34,11 +34,12 @@ export class EmailService {
       return null;
     }
 
-    const oAuth2Client = new google.auth.OAuth2(
+    const oAuth2Client = new OAuth2Client({
       clientId,
       clientSecret,
-      'https://developers.google.com/oauthplayground',
-    );
+      redirectUri: 'https://developers.google.com/oauthplayground',
+      transporterOptions: { timeout: 10_000, retry: false },
+    });
 
     oAuth2Client.setCredentials({ refresh_token: refreshToken });
 
@@ -52,6 +53,9 @@ export class EmailService {
 
     return nodemailer.createTransport({
       service: 'gmail',
+      connectionTimeout: 10_000,
+      greetingTimeout: 10_000,
+      socketTimeout: 15_000,
       auth: {
         type: 'OAuth2',
         user: gmailUser,
@@ -89,7 +93,12 @@ export class EmailService {
 
       return true;
     } catch (error) {
-      this.logger.error('Erro ao enviar e-mail via Gmail:', error);
+      // Erros OAuth podem carregar credenciais no objeto da requisição.
+      const code = (error as { code?: unknown })?.code;
+      const safeCodes = ['EAUTH', 'ETIMEDOUT', 'ECONNECTION', 'ESOCKET'];
+      this.logger.error(
+        `Falha no envio de e-mail (${typeof code === 'string' && safeCodes.includes(code) ? code : 'provedor indisponível'}).`,
+      );
       return false;
     }
   }
@@ -104,7 +113,7 @@ export class EmailService {
     return this.sendEmail({
       to,
       subject: 'Código de verificação - CortaAí',
-      text: `Olá ${nome},\n\nUse o código ${code} para verificar seu e-mail.\n\nEste código expira em 15 minutos. Se você não criou esta conta, ignore este e-mail.`,
+      text: `Olá ${nome},\n\nUse o código ${code} para verificar seu e-mail.\n\nEste código expira em 5 minutos. Se você não criou esta conta, ignore este e-mail.`,
       html: `
         <div style="font-family: 'Inter', Arial, sans-serif; max-width: 480px; margin: 0 auto; padding: 40px 24px; background: #f5f5f5;">
           <div style="background: #fff; border-radius: 16px; padding: 40px; box-shadow: 0 4px 20px rgba(0,0,0,0.08);">
@@ -123,7 +132,7 @@ export class EmailService {
             </div>
 
             <p style="color: #666; font-size: 0.85rem; text-align: center;">
-              Este código expira em <strong>15 minutos</strong>.<br>
+              Este código expira em <strong>5 minutos</strong>.<br>
               Se você não criou esta conta, ignore este e-mail.
             </p>
           </div>

@@ -46,7 +46,7 @@ model User {
   updatedAt            DateTime  @updatedAt
 
   barbearias   Barbearia[]
-  agendamentos Agendamento[]
+  agendamentos Agendamento[] @relation("AgendamentoUser")
 
   @@map("users")
 }
@@ -84,15 +84,28 @@ model Barbearia {
   @@map("barbearias")
 }
 
+model AcessoEquipe {
+  barbeiroId   String    @id
+  barbeiro     Barbeiro  @relation(fields: [barbeiroId], references: [id], onDelete: Cascade)
+  usuario      String    @unique
+  senhaHash    String
+  provisoria   Boolean   @default(true)
+  sessaoHash   String?   @unique
+  sessaoExpira DateTime?
+
+  @@map("acessos_equipe")
+}
+
 model Barbeiro {
-  id          String    @id @default(uuid())
+  acesso      AcessoEquipe?
+  id          String        @id @default(uuid())
   nome        String
   foto        String?
   barbeariaId String
-  barbearia   Barbearia @relation(fields: [barbeariaId], references: [id], onDelete: Cascade)
-  ativo       Boolean   @default(true)
-  createdAt   DateTime  @default(now())
-  updatedAt   DateTime  @updatedAt
+  barbearia   Barbearia     @relation(fields: [barbeariaId], references: [id], onDelete: Cascade)
+  ativo       Boolean       @default(true)
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
 
   servicos     Servico[]
   horarios     HorarioDisponivel[]
@@ -111,8 +124,10 @@ model HorarioDisponivel {
   horaFim      String
   almocoInicio String?
   almocoFim    String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
 
-  @@unique([barbeiroId, diaSemana])
+  @@index([barbeiroId])
   @@map("horarios_disponiveis")
 }
 
@@ -136,28 +151,35 @@ model Servico {
   @@map("servicos")
 }
 
+enum StatusAgendamento {
+  PENDENTE
+  CONFIRMADO
+  CONCLUIDO
+  CANCELADO
+}
+
 model Agendamento {
-  id              String    @id @default(uuid())
+  id              String            @id @default(uuid())
   data            String
   horario         String
   nomeCliente     String
   telefoneCliente String
-  status          String    @default("PENDENTE")
+  status          StatusAgendamento @default(PENDENTE)
   guestTokenHash  String?
-  lembreteEnviado Boolean   @default(false)
+  lembreteEnviado Boolean           @default(false)
   userId          String?
-  user            User?     @relation(fields: [userId], references: [id], onDelete: SetNull)
+  user            User?             @relation("AgendamentoUser", fields: [userId], references: [id], onDelete: SetNull)
   barbeariaId     String
-  barbearia       Barbearia @relation(fields: [barbeariaId], references: [id], onDelete: Cascade)
+  barbearia       Barbearia         @relation(fields: [barbeariaId], references: [id], onDelete: Cascade)
   barbeiroId      String
-  barbeiro        Barbeiro  @relation(fields: [barbeiroId], references: [id], onDelete: Cascade)
+  barbeiro        Barbeiro          @relation(fields: [barbeiroId], references: [id], onDelete: Cascade)
   servicoId       String
-  servico         Servico   @relation(fields: [servicoId], references: [id], onDelete: Restrict)
-  createdAt       DateTime  @default(now())
-  updatedAt       DateTime  @updatedAt
+  servico         Servico           @relation(fields: [servicoId], references: [id], onDelete: Cascade)
+  createdAt       DateTime          @default(now())
+  updatedAt       DateTime          @updatedAt
 
-  @@index([barbeiroId, data, status])
   @@index([barbeariaId, data])
-  @@index([userId, data])
+  @@index([barbeiroId, data])
+  @@index([userId])
   @@map("agendamentos")
 }

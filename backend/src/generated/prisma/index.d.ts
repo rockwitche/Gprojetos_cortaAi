@@ -24,6 +24,11 @@ export type User = $Result.DefaultSelection<Prisma.$UserPayload>
  */
 export type Barbearia = $Result.DefaultSelection<Prisma.$BarbeariaPayload>
 /**
+ * Model AcessoEquipe
+ * 
+ */
+export type AcessoEquipe = $Result.DefaultSelection<Prisma.$AcessoEquipePayload>
+/**
  * Model Barbeiro
  * 
  */
@@ -64,6 +69,16 @@ export const Plano: {
 
 export type Plano = (typeof Plano)[keyof typeof Plano]
 
+
+export const StatusAgendamento: {
+  PENDENTE: 'PENDENTE',
+  CONFIRMADO: 'CONFIRMADO',
+  CONCLUIDO: 'CONCLUIDO',
+  CANCELADO: 'CANCELADO'
+};
+
+export type StatusAgendamento = (typeof StatusAgendamento)[keyof typeof StatusAgendamento]
+
 }
 
 export type UserType = $Enums.UserType
@@ -73,6 +88,10 @@ export const UserType: typeof $Enums.UserType
 export type Plano = $Enums.Plano
 
 export const Plano: typeof $Enums.Plano
+
+export type StatusAgendamento = $Enums.StatusAgendamento
+
+export const StatusAgendamento: typeof $Enums.StatusAgendamento
 
 /**
  * ##  Prisma Client ʲˢ
@@ -214,6 +233,16 @@ export class PrismaClient<
     * ```
     */
   get barbearia(): Prisma.BarbeariaDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.acessoEquipe`: Exposes CRUD operations for the **AcessoEquipe** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more AcessoEquipes
+    * const acessoEquipes = await prisma.acessoEquipe.findMany()
+    * ```
+    */
+  get acessoEquipe(): Prisma.AcessoEquipeDelegate<ExtArgs, ClientOptions>;
 
   /**
    * `prisma.barbeiro`: Exposes CRUD operations for the **Barbeiro** model.
@@ -703,6 +732,7 @@ export namespace Prisma {
   export const ModelName: {
     User: 'User',
     Barbearia: 'Barbearia',
+    AcessoEquipe: 'AcessoEquipe',
     Barbeiro: 'Barbeiro',
     HorarioDisponivel: 'HorarioDisponivel',
     Servico: 'Servico',
@@ -722,7 +752,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "user" | "barbearia" | "barbeiro" | "horarioDisponivel" | "servico" | "agendamento"
+      modelProps: "user" | "barbearia" | "acessoEquipe" | "barbeiro" | "horarioDisponivel" | "servico" | "agendamento"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -871,6 +901,80 @@ export namespace Prisma {
           count: {
             args: Prisma.BarbeariaCountArgs<ExtArgs>
             result: $Utils.Optional<BarbeariaCountAggregateOutputType> | number
+          }
+        }
+      }
+      AcessoEquipe: {
+        payload: Prisma.$AcessoEquipePayload<ExtArgs>
+        fields: Prisma.AcessoEquipeFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.AcessoEquipeFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AcessoEquipePayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.AcessoEquipeFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AcessoEquipePayload>
+          }
+          findFirst: {
+            args: Prisma.AcessoEquipeFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AcessoEquipePayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.AcessoEquipeFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AcessoEquipePayload>
+          }
+          findMany: {
+            args: Prisma.AcessoEquipeFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AcessoEquipePayload>[]
+          }
+          create: {
+            args: Prisma.AcessoEquipeCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AcessoEquipePayload>
+          }
+          createMany: {
+            args: Prisma.AcessoEquipeCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.AcessoEquipeCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AcessoEquipePayload>[]
+          }
+          delete: {
+            args: Prisma.AcessoEquipeDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AcessoEquipePayload>
+          }
+          update: {
+            args: Prisma.AcessoEquipeUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AcessoEquipePayload>
+          }
+          deleteMany: {
+            args: Prisma.AcessoEquipeDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.AcessoEquipeUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.AcessoEquipeUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AcessoEquipePayload>[]
+          }
+          upsert: {
+            args: Prisma.AcessoEquipeUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AcessoEquipePayload>
+          }
+          aggregate: {
+            args: Prisma.AcessoEquipeAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateAcessoEquipe>
+          }
+          groupBy: {
+            args: Prisma.AcessoEquipeGroupByArgs<ExtArgs>
+            result: $Utils.Optional<AcessoEquipeGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.AcessoEquipeCountArgs<ExtArgs>
+            result: $Utils.Optional<AcessoEquipeCountAggregateOutputType> | number
           }
         }
       }
@@ -1295,6 +1399,7 @@ export namespace Prisma {
   export type GlobalOmitConfig = {
     user?: UserOmit
     barbearia?: BarbeariaOmit
+    acessoEquipe?: AcessoEquipeOmit
     barbeiro?: BarbeiroOmit
     horarioDisponivel?: HorarioDisponivelOmit
     servico?: ServicoOmit
@@ -4301,6 +4406,1082 @@ export namespace Prisma {
 
 
   /**
+   * Model AcessoEquipe
+   */
+
+  export type AggregateAcessoEquipe = {
+    _count: AcessoEquipeCountAggregateOutputType | null
+    _min: AcessoEquipeMinAggregateOutputType | null
+    _max: AcessoEquipeMaxAggregateOutputType | null
+  }
+
+  export type AcessoEquipeMinAggregateOutputType = {
+    barbeiroId: string | null
+    usuario: string | null
+    senhaHash: string | null
+    provisoria: boolean | null
+    sessaoHash: string | null
+    sessaoExpira: Date | null
+  }
+
+  export type AcessoEquipeMaxAggregateOutputType = {
+    barbeiroId: string | null
+    usuario: string | null
+    senhaHash: string | null
+    provisoria: boolean | null
+    sessaoHash: string | null
+    sessaoExpira: Date | null
+  }
+
+  export type AcessoEquipeCountAggregateOutputType = {
+    barbeiroId: number
+    usuario: number
+    senhaHash: number
+    provisoria: number
+    sessaoHash: number
+    sessaoExpira: number
+    _all: number
+  }
+
+
+  export type AcessoEquipeMinAggregateInputType = {
+    barbeiroId?: true
+    usuario?: true
+    senhaHash?: true
+    provisoria?: true
+    sessaoHash?: true
+    sessaoExpira?: true
+  }
+
+  export type AcessoEquipeMaxAggregateInputType = {
+    barbeiroId?: true
+    usuario?: true
+    senhaHash?: true
+    provisoria?: true
+    sessaoHash?: true
+    sessaoExpira?: true
+  }
+
+  export type AcessoEquipeCountAggregateInputType = {
+    barbeiroId?: true
+    usuario?: true
+    senhaHash?: true
+    provisoria?: true
+    sessaoHash?: true
+    sessaoExpira?: true
+    _all?: true
+  }
+
+  export type AcessoEquipeAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which AcessoEquipe to aggregate.
+     */
+    where?: AcessoEquipeWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of AcessoEquipes to fetch.
+     */
+    orderBy?: AcessoEquipeOrderByWithRelationInput | AcessoEquipeOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: AcessoEquipeWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` AcessoEquipes from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` AcessoEquipes.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned AcessoEquipes
+    **/
+    _count?: true | AcessoEquipeCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: AcessoEquipeMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: AcessoEquipeMaxAggregateInputType
+  }
+
+  export type GetAcessoEquipeAggregateType<T extends AcessoEquipeAggregateArgs> = {
+        [P in keyof T & keyof AggregateAcessoEquipe]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateAcessoEquipe[P]>
+      : GetScalarType<T[P], AggregateAcessoEquipe[P]>
+  }
+
+
+
+
+  export type AcessoEquipeGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: AcessoEquipeWhereInput
+    orderBy?: AcessoEquipeOrderByWithAggregationInput | AcessoEquipeOrderByWithAggregationInput[]
+    by: AcessoEquipeScalarFieldEnum[] | AcessoEquipeScalarFieldEnum
+    having?: AcessoEquipeScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: AcessoEquipeCountAggregateInputType | true
+    _min?: AcessoEquipeMinAggregateInputType
+    _max?: AcessoEquipeMaxAggregateInputType
+  }
+
+  export type AcessoEquipeGroupByOutputType = {
+    barbeiroId: string
+    usuario: string
+    senhaHash: string
+    provisoria: boolean
+    sessaoHash: string | null
+    sessaoExpira: Date | null
+    _count: AcessoEquipeCountAggregateOutputType | null
+    _min: AcessoEquipeMinAggregateOutputType | null
+    _max: AcessoEquipeMaxAggregateOutputType | null
+  }
+
+  type GetAcessoEquipeGroupByPayload<T extends AcessoEquipeGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<AcessoEquipeGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof AcessoEquipeGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], AcessoEquipeGroupByOutputType[P]>
+            : GetScalarType<T[P], AcessoEquipeGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type AcessoEquipeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    barbeiroId?: boolean
+    usuario?: boolean
+    senhaHash?: boolean
+    provisoria?: boolean
+    sessaoHash?: boolean
+    sessaoExpira?: boolean
+    barbeiro?: boolean | BarbeiroDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["acessoEquipe"]>
+
+  export type AcessoEquipeSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    barbeiroId?: boolean
+    usuario?: boolean
+    senhaHash?: boolean
+    provisoria?: boolean
+    sessaoHash?: boolean
+    sessaoExpira?: boolean
+    barbeiro?: boolean | BarbeiroDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["acessoEquipe"]>
+
+  export type AcessoEquipeSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    barbeiroId?: boolean
+    usuario?: boolean
+    senhaHash?: boolean
+    provisoria?: boolean
+    sessaoHash?: boolean
+    sessaoExpira?: boolean
+    barbeiro?: boolean | BarbeiroDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["acessoEquipe"]>
+
+  export type AcessoEquipeSelectScalar = {
+    barbeiroId?: boolean
+    usuario?: boolean
+    senhaHash?: boolean
+    provisoria?: boolean
+    sessaoHash?: boolean
+    sessaoExpira?: boolean
+  }
+
+  export type AcessoEquipeOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"barbeiroId" | "usuario" | "senhaHash" | "provisoria" | "sessaoHash" | "sessaoExpira", ExtArgs["result"]["acessoEquipe"]>
+  export type AcessoEquipeInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    barbeiro?: boolean | BarbeiroDefaultArgs<ExtArgs>
+  }
+  export type AcessoEquipeIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    barbeiro?: boolean | BarbeiroDefaultArgs<ExtArgs>
+  }
+  export type AcessoEquipeIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    barbeiro?: boolean | BarbeiroDefaultArgs<ExtArgs>
+  }
+
+  export type $AcessoEquipePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "AcessoEquipe"
+    objects: {
+      barbeiro: Prisma.$BarbeiroPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      barbeiroId: string
+      usuario: string
+      senhaHash: string
+      provisoria: boolean
+      sessaoHash: string | null
+      sessaoExpira: Date | null
+    }, ExtArgs["result"]["acessoEquipe"]>
+    composites: {}
+  }
+
+  type AcessoEquipeGetPayload<S extends boolean | null | undefined | AcessoEquipeDefaultArgs> = $Result.GetResult<Prisma.$AcessoEquipePayload, S>
+
+  type AcessoEquipeCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<AcessoEquipeFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: AcessoEquipeCountAggregateInputType | true
+    }
+
+  export interface AcessoEquipeDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['AcessoEquipe'], meta: { name: 'AcessoEquipe' } }
+    /**
+     * Find zero or one AcessoEquipe that matches the filter.
+     * @param {AcessoEquipeFindUniqueArgs} args - Arguments to find a AcessoEquipe
+     * @example
+     * // Get one AcessoEquipe
+     * const acessoEquipe = await prisma.acessoEquipe.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends AcessoEquipeFindUniqueArgs>(args: SelectSubset<T, AcessoEquipeFindUniqueArgs<ExtArgs>>): Prisma__AcessoEquipeClient<$Result.GetResult<Prisma.$AcessoEquipePayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one AcessoEquipe that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {AcessoEquipeFindUniqueOrThrowArgs} args - Arguments to find a AcessoEquipe
+     * @example
+     * // Get one AcessoEquipe
+     * const acessoEquipe = await prisma.acessoEquipe.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends AcessoEquipeFindUniqueOrThrowArgs>(args: SelectSubset<T, AcessoEquipeFindUniqueOrThrowArgs<ExtArgs>>): Prisma__AcessoEquipeClient<$Result.GetResult<Prisma.$AcessoEquipePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first AcessoEquipe that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AcessoEquipeFindFirstArgs} args - Arguments to find a AcessoEquipe
+     * @example
+     * // Get one AcessoEquipe
+     * const acessoEquipe = await prisma.acessoEquipe.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends AcessoEquipeFindFirstArgs>(args?: SelectSubset<T, AcessoEquipeFindFirstArgs<ExtArgs>>): Prisma__AcessoEquipeClient<$Result.GetResult<Prisma.$AcessoEquipePayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first AcessoEquipe that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AcessoEquipeFindFirstOrThrowArgs} args - Arguments to find a AcessoEquipe
+     * @example
+     * // Get one AcessoEquipe
+     * const acessoEquipe = await prisma.acessoEquipe.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends AcessoEquipeFindFirstOrThrowArgs>(args?: SelectSubset<T, AcessoEquipeFindFirstOrThrowArgs<ExtArgs>>): Prisma__AcessoEquipeClient<$Result.GetResult<Prisma.$AcessoEquipePayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more AcessoEquipes that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AcessoEquipeFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all AcessoEquipes
+     * const acessoEquipes = await prisma.acessoEquipe.findMany()
+     * 
+     * // Get first 10 AcessoEquipes
+     * const acessoEquipes = await prisma.acessoEquipe.findMany({ take: 10 })
+     * 
+     * // Only select the `barbeiroId`
+     * const acessoEquipeWithBarbeiroIdOnly = await prisma.acessoEquipe.findMany({ select: { barbeiroId: true } })
+     * 
+     */
+    findMany<T extends AcessoEquipeFindManyArgs>(args?: SelectSubset<T, AcessoEquipeFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AcessoEquipePayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a AcessoEquipe.
+     * @param {AcessoEquipeCreateArgs} args - Arguments to create a AcessoEquipe.
+     * @example
+     * // Create one AcessoEquipe
+     * const AcessoEquipe = await prisma.acessoEquipe.create({
+     *   data: {
+     *     // ... data to create a AcessoEquipe
+     *   }
+     * })
+     * 
+     */
+    create<T extends AcessoEquipeCreateArgs>(args: SelectSubset<T, AcessoEquipeCreateArgs<ExtArgs>>): Prisma__AcessoEquipeClient<$Result.GetResult<Prisma.$AcessoEquipePayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many AcessoEquipes.
+     * @param {AcessoEquipeCreateManyArgs} args - Arguments to create many AcessoEquipes.
+     * @example
+     * // Create many AcessoEquipes
+     * const acessoEquipe = await prisma.acessoEquipe.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends AcessoEquipeCreateManyArgs>(args?: SelectSubset<T, AcessoEquipeCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many AcessoEquipes and returns the data saved in the database.
+     * @param {AcessoEquipeCreateManyAndReturnArgs} args - Arguments to create many AcessoEquipes.
+     * @example
+     * // Create many AcessoEquipes
+     * const acessoEquipe = await prisma.acessoEquipe.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many AcessoEquipes and only return the `barbeiroId`
+     * const acessoEquipeWithBarbeiroIdOnly = await prisma.acessoEquipe.createManyAndReturn({
+     *   select: { barbeiroId: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends AcessoEquipeCreateManyAndReturnArgs>(args?: SelectSubset<T, AcessoEquipeCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AcessoEquipePayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a AcessoEquipe.
+     * @param {AcessoEquipeDeleteArgs} args - Arguments to delete one AcessoEquipe.
+     * @example
+     * // Delete one AcessoEquipe
+     * const AcessoEquipe = await prisma.acessoEquipe.delete({
+     *   where: {
+     *     // ... filter to delete one AcessoEquipe
+     *   }
+     * })
+     * 
+     */
+    delete<T extends AcessoEquipeDeleteArgs>(args: SelectSubset<T, AcessoEquipeDeleteArgs<ExtArgs>>): Prisma__AcessoEquipeClient<$Result.GetResult<Prisma.$AcessoEquipePayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one AcessoEquipe.
+     * @param {AcessoEquipeUpdateArgs} args - Arguments to update one AcessoEquipe.
+     * @example
+     * // Update one AcessoEquipe
+     * const acessoEquipe = await prisma.acessoEquipe.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends AcessoEquipeUpdateArgs>(args: SelectSubset<T, AcessoEquipeUpdateArgs<ExtArgs>>): Prisma__AcessoEquipeClient<$Result.GetResult<Prisma.$AcessoEquipePayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more AcessoEquipes.
+     * @param {AcessoEquipeDeleteManyArgs} args - Arguments to filter AcessoEquipes to delete.
+     * @example
+     * // Delete a few AcessoEquipes
+     * const { count } = await prisma.acessoEquipe.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends AcessoEquipeDeleteManyArgs>(args?: SelectSubset<T, AcessoEquipeDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more AcessoEquipes.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AcessoEquipeUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many AcessoEquipes
+     * const acessoEquipe = await prisma.acessoEquipe.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends AcessoEquipeUpdateManyArgs>(args: SelectSubset<T, AcessoEquipeUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more AcessoEquipes and returns the data updated in the database.
+     * @param {AcessoEquipeUpdateManyAndReturnArgs} args - Arguments to update many AcessoEquipes.
+     * @example
+     * // Update many AcessoEquipes
+     * const acessoEquipe = await prisma.acessoEquipe.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more AcessoEquipes and only return the `barbeiroId`
+     * const acessoEquipeWithBarbeiroIdOnly = await prisma.acessoEquipe.updateManyAndReturn({
+     *   select: { barbeiroId: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends AcessoEquipeUpdateManyAndReturnArgs>(args: SelectSubset<T, AcessoEquipeUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AcessoEquipePayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one AcessoEquipe.
+     * @param {AcessoEquipeUpsertArgs} args - Arguments to update or create a AcessoEquipe.
+     * @example
+     * // Update or create a AcessoEquipe
+     * const acessoEquipe = await prisma.acessoEquipe.upsert({
+     *   create: {
+     *     // ... data to create a AcessoEquipe
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the AcessoEquipe we want to update
+     *   }
+     * })
+     */
+    upsert<T extends AcessoEquipeUpsertArgs>(args: SelectSubset<T, AcessoEquipeUpsertArgs<ExtArgs>>): Prisma__AcessoEquipeClient<$Result.GetResult<Prisma.$AcessoEquipePayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of AcessoEquipes.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AcessoEquipeCountArgs} args - Arguments to filter AcessoEquipes to count.
+     * @example
+     * // Count the number of AcessoEquipes
+     * const count = await prisma.acessoEquipe.count({
+     *   where: {
+     *     // ... the filter for the AcessoEquipes we want to count
+     *   }
+     * })
+    **/
+    count<T extends AcessoEquipeCountArgs>(
+      args?: Subset<T, AcessoEquipeCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], AcessoEquipeCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a AcessoEquipe.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AcessoEquipeAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends AcessoEquipeAggregateArgs>(args: Subset<T, AcessoEquipeAggregateArgs>): Prisma.PrismaPromise<GetAcessoEquipeAggregateType<T>>
+
+    /**
+     * Group by AcessoEquipe.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AcessoEquipeGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends AcessoEquipeGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: AcessoEquipeGroupByArgs['orderBy'] }
+        : { orderBy?: AcessoEquipeGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, AcessoEquipeGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetAcessoEquipeGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the AcessoEquipe model
+   */
+  readonly fields: AcessoEquipeFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for AcessoEquipe.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__AcessoEquipeClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    barbeiro<T extends BarbeiroDefaultArgs<ExtArgs> = {}>(args?: Subset<T, BarbeiroDefaultArgs<ExtArgs>>): Prisma__BarbeiroClient<$Result.GetResult<Prisma.$BarbeiroPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the AcessoEquipe model
+   */
+  interface AcessoEquipeFieldRefs {
+    readonly barbeiroId: FieldRef<"AcessoEquipe", 'String'>
+    readonly usuario: FieldRef<"AcessoEquipe", 'String'>
+    readonly senhaHash: FieldRef<"AcessoEquipe", 'String'>
+    readonly provisoria: FieldRef<"AcessoEquipe", 'Boolean'>
+    readonly sessaoHash: FieldRef<"AcessoEquipe", 'String'>
+    readonly sessaoExpira: FieldRef<"AcessoEquipe", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * AcessoEquipe findUnique
+   */
+  export type AcessoEquipeFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AcessoEquipe
+     */
+    select?: AcessoEquipeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AcessoEquipe
+     */
+    omit?: AcessoEquipeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AcessoEquipeInclude<ExtArgs> | null
+    /**
+     * Filter, which AcessoEquipe to fetch.
+     */
+    where: AcessoEquipeWhereUniqueInput
+  }
+
+  /**
+   * AcessoEquipe findUniqueOrThrow
+   */
+  export type AcessoEquipeFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AcessoEquipe
+     */
+    select?: AcessoEquipeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AcessoEquipe
+     */
+    omit?: AcessoEquipeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AcessoEquipeInclude<ExtArgs> | null
+    /**
+     * Filter, which AcessoEquipe to fetch.
+     */
+    where: AcessoEquipeWhereUniqueInput
+  }
+
+  /**
+   * AcessoEquipe findFirst
+   */
+  export type AcessoEquipeFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AcessoEquipe
+     */
+    select?: AcessoEquipeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AcessoEquipe
+     */
+    omit?: AcessoEquipeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AcessoEquipeInclude<ExtArgs> | null
+    /**
+     * Filter, which AcessoEquipe to fetch.
+     */
+    where?: AcessoEquipeWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of AcessoEquipes to fetch.
+     */
+    orderBy?: AcessoEquipeOrderByWithRelationInput | AcessoEquipeOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for AcessoEquipes.
+     */
+    cursor?: AcessoEquipeWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` AcessoEquipes from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` AcessoEquipes.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of AcessoEquipes.
+     */
+    distinct?: AcessoEquipeScalarFieldEnum | AcessoEquipeScalarFieldEnum[]
+  }
+
+  /**
+   * AcessoEquipe findFirstOrThrow
+   */
+  export type AcessoEquipeFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AcessoEquipe
+     */
+    select?: AcessoEquipeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AcessoEquipe
+     */
+    omit?: AcessoEquipeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AcessoEquipeInclude<ExtArgs> | null
+    /**
+     * Filter, which AcessoEquipe to fetch.
+     */
+    where?: AcessoEquipeWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of AcessoEquipes to fetch.
+     */
+    orderBy?: AcessoEquipeOrderByWithRelationInput | AcessoEquipeOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for AcessoEquipes.
+     */
+    cursor?: AcessoEquipeWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` AcessoEquipes from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` AcessoEquipes.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of AcessoEquipes.
+     */
+    distinct?: AcessoEquipeScalarFieldEnum | AcessoEquipeScalarFieldEnum[]
+  }
+
+  /**
+   * AcessoEquipe findMany
+   */
+  export type AcessoEquipeFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AcessoEquipe
+     */
+    select?: AcessoEquipeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AcessoEquipe
+     */
+    omit?: AcessoEquipeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AcessoEquipeInclude<ExtArgs> | null
+    /**
+     * Filter, which AcessoEquipes to fetch.
+     */
+    where?: AcessoEquipeWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of AcessoEquipes to fetch.
+     */
+    orderBy?: AcessoEquipeOrderByWithRelationInput | AcessoEquipeOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing AcessoEquipes.
+     */
+    cursor?: AcessoEquipeWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` AcessoEquipes from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` AcessoEquipes.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of AcessoEquipes.
+     */
+    distinct?: AcessoEquipeScalarFieldEnum | AcessoEquipeScalarFieldEnum[]
+  }
+
+  /**
+   * AcessoEquipe create
+   */
+  export type AcessoEquipeCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AcessoEquipe
+     */
+    select?: AcessoEquipeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AcessoEquipe
+     */
+    omit?: AcessoEquipeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AcessoEquipeInclude<ExtArgs> | null
+    /**
+     * The data needed to create a AcessoEquipe.
+     */
+    data: XOR<AcessoEquipeCreateInput, AcessoEquipeUncheckedCreateInput>
+  }
+
+  /**
+   * AcessoEquipe createMany
+   */
+  export type AcessoEquipeCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many AcessoEquipes.
+     */
+    data: AcessoEquipeCreateManyInput | AcessoEquipeCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * AcessoEquipe createManyAndReturn
+   */
+  export type AcessoEquipeCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AcessoEquipe
+     */
+    select?: AcessoEquipeSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the AcessoEquipe
+     */
+    omit?: AcessoEquipeOmit<ExtArgs> | null
+    /**
+     * The data used to create many AcessoEquipes.
+     */
+    data: AcessoEquipeCreateManyInput | AcessoEquipeCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AcessoEquipeIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * AcessoEquipe update
+   */
+  export type AcessoEquipeUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AcessoEquipe
+     */
+    select?: AcessoEquipeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AcessoEquipe
+     */
+    omit?: AcessoEquipeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AcessoEquipeInclude<ExtArgs> | null
+    /**
+     * The data needed to update a AcessoEquipe.
+     */
+    data: XOR<AcessoEquipeUpdateInput, AcessoEquipeUncheckedUpdateInput>
+    /**
+     * Choose, which AcessoEquipe to update.
+     */
+    where: AcessoEquipeWhereUniqueInput
+  }
+
+  /**
+   * AcessoEquipe updateMany
+   */
+  export type AcessoEquipeUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update AcessoEquipes.
+     */
+    data: XOR<AcessoEquipeUpdateManyMutationInput, AcessoEquipeUncheckedUpdateManyInput>
+    /**
+     * Filter which AcessoEquipes to update
+     */
+    where?: AcessoEquipeWhereInput
+    /**
+     * Limit how many AcessoEquipes to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * AcessoEquipe updateManyAndReturn
+   */
+  export type AcessoEquipeUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AcessoEquipe
+     */
+    select?: AcessoEquipeSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the AcessoEquipe
+     */
+    omit?: AcessoEquipeOmit<ExtArgs> | null
+    /**
+     * The data used to update AcessoEquipes.
+     */
+    data: XOR<AcessoEquipeUpdateManyMutationInput, AcessoEquipeUncheckedUpdateManyInput>
+    /**
+     * Filter which AcessoEquipes to update
+     */
+    where?: AcessoEquipeWhereInput
+    /**
+     * Limit how many AcessoEquipes to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AcessoEquipeIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * AcessoEquipe upsert
+   */
+  export type AcessoEquipeUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AcessoEquipe
+     */
+    select?: AcessoEquipeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AcessoEquipe
+     */
+    omit?: AcessoEquipeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AcessoEquipeInclude<ExtArgs> | null
+    /**
+     * The filter to search for the AcessoEquipe to update in case it exists.
+     */
+    where: AcessoEquipeWhereUniqueInput
+    /**
+     * In case the AcessoEquipe found by the `where` argument doesn't exist, create a new AcessoEquipe with this data.
+     */
+    create: XOR<AcessoEquipeCreateInput, AcessoEquipeUncheckedCreateInput>
+    /**
+     * In case the AcessoEquipe was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<AcessoEquipeUpdateInput, AcessoEquipeUncheckedUpdateInput>
+  }
+
+  /**
+   * AcessoEquipe delete
+   */
+  export type AcessoEquipeDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AcessoEquipe
+     */
+    select?: AcessoEquipeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AcessoEquipe
+     */
+    omit?: AcessoEquipeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AcessoEquipeInclude<ExtArgs> | null
+    /**
+     * Filter which AcessoEquipe to delete.
+     */
+    where: AcessoEquipeWhereUniqueInput
+  }
+
+  /**
+   * AcessoEquipe deleteMany
+   */
+  export type AcessoEquipeDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which AcessoEquipes to delete
+     */
+    where?: AcessoEquipeWhereInput
+    /**
+     * Limit how many AcessoEquipes to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * AcessoEquipe without action
+   */
+  export type AcessoEquipeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AcessoEquipe
+     */
+    select?: AcessoEquipeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AcessoEquipe
+     */
+    omit?: AcessoEquipeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AcessoEquipeInclude<ExtArgs> | null
+  }
+
+
+  /**
    * Model Barbeiro
    */
 
@@ -4480,6 +5661,7 @@ export namespace Prisma {
     ativo?: boolean
     createdAt?: boolean
     updatedAt?: boolean
+    acesso?: boolean | Barbeiro$acessoArgs<ExtArgs>
     barbearia?: boolean | BarbeariaDefaultArgs<ExtArgs>
     servicos?: boolean | Barbeiro$servicosArgs<ExtArgs>
     horarios?: boolean | Barbeiro$horariosArgs<ExtArgs>
@@ -4521,6 +5703,7 @@ export namespace Prisma {
 
   export type BarbeiroOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "nome" | "foto" | "barbeariaId" | "ativo" | "createdAt" | "updatedAt", ExtArgs["result"]["barbeiro"]>
   export type BarbeiroInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    acesso?: boolean | Barbeiro$acessoArgs<ExtArgs>
     barbearia?: boolean | BarbeariaDefaultArgs<ExtArgs>
     servicos?: boolean | Barbeiro$servicosArgs<ExtArgs>
     horarios?: boolean | Barbeiro$horariosArgs<ExtArgs>
@@ -4537,6 +5720,7 @@ export namespace Prisma {
   export type $BarbeiroPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "Barbeiro"
     objects: {
+      acesso: Prisma.$AcessoEquipePayload<ExtArgs> | null
       barbearia: Prisma.$BarbeariaPayload<ExtArgs>
       servicos: Prisma.$ServicoPayload<ExtArgs>[]
       horarios: Prisma.$HorarioDisponivelPayload<ExtArgs>[]
@@ -4944,6 +6128,7 @@ export namespace Prisma {
    */
   export interface Prisma__BarbeiroClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
+    acesso<T extends Barbeiro$acessoArgs<ExtArgs> = {}>(args?: Subset<T, Barbeiro$acessoArgs<ExtArgs>>): Prisma__AcessoEquipeClient<$Result.GetResult<Prisma.$AcessoEquipePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     barbearia<T extends BarbeariaDefaultArgs<ExtArgs> = {}>(args?: Subset<T, BarbeariaDefaultArgs<ExtArgs>>): Prisma__BarbeariaClient<$Result.GetResult<Prisma.$BarbeariaPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     servicos<T extends Barbeiro$servicosArgs<ExtArgs> = {}>(args?: Subset<T, Barbeiro$servicosArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ServicoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     horarios<T extends Barbeiro$horariosArgs<ExtArgs> = {}>(args?: Subset<T, Barbeiro$horariosArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$HorarioDisponivelPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -5385,6 +6570,25 @@ export namespace Prisma {
   }
 
   /**
+   * Barbeiro.acesso
+   */
+  export type Barbeiro$acessoArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AcessoEquipe
+     */
+    select?: AcessoEquipeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AcessoEquipe
+     */
+    omit?: AcessoEquipeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AcessoEquipeInclude<ExtArgs> | null
+    where?: AcessoEquipeWhereInput
+  }
+
+  /**
    * Barbeiro.servicos
    */
   export type Barbeiro$servicosArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -5503,6 +6707,8 @@ export namespace Prisma {
     horaFim: string | null
     almocoInicio: string | null
     almocoFim: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
   }
 
   export type HorarioDisponivelMaxAggregateOutputType = {
@@ -5513,6 +6719,8 @@ export namespace Prisma {
     horaFim: string | null
     almocoInicio: string | null
     almocoFim: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
   }
 
   export type HorarioDisponivelCountAggregateOutputType = {
@@ -5523,6 +6731,8 @@ export namespace Prisma {
     horaFim: number
     almocoInicio: number
     almocoFim: number
+    createdAt: number
+    updatedAt: number
     _all: number
   }
 
@@ -5543,6 +6753,8 @@ export namespace Prisma {
     horaFim?: true
     almocoInicio?: true
     almocoFim?: true
+    createdAt?: true
+    updatedAt?: true
   }
 
   export type HorarioDisponivelMaxAggregateInputType = {
@@ -5553,6 +6765,8 @@ export namespace Prisma {
     horaFim?: true
     almocoInicio?: true
     almocoFim?: true
+    createdAt?: true
+    updatedAt?: true
   }
 
   export type HorarioDisponivelCountAggregateInputType = {
@@ -5563,6 +6777,8 @@ export namespace Prisma {
     horaFim?: true
     almocoInicio?: true
     almocoFim?: true
+    createdAt?: true
+    updatedAt?: true
     _all?: true
   }
 
@@ -5660,6 +6876,8 @@ export namespace Prisma {
     horaFim: string
     almocoInicio: string | null
     almocoFim: string | null
+    createdAt: Date
+    updatedAt: Date
     _count: HorarioDisponivelCountAggregateOutputType | null
     _avg: HorarioDisponivelAvgAggregateOutputType | null
     _sum: HorarioDisponivelSumAggregateOutputType | null
@@ -5689,6 +6907,8 @@ export namespace Prisma {
     horaFim?: boolean
     almocoInicio?: boolean
     almocoFim?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
     barbeiro?: boolean | BarbeiroDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["horarioDisponivel"]>
 
@@ -5700,6 +6920,8 @@ export namespace Prisma {
     horaFim?: boolean
     almocoInicio?: boolean
     almocoFim?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
     barbeiro?: boolean | BarbeiroDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["horarioDisponivel"]>
 
@@ -5711,6 +6933,8 @@ export namespace Prisma {
     horaFim?: boolean
     almocoInicio?: boolean
     almocoFim?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
     barbeiro?: boolean | BarbeiroDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["horarioDisponivel"]>
 
@@ -5722,9 +6946,11 @@ export namespace Prisma {
     horaFim?: boolean
     almocoInicio?: boolean
     almocoFim?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
   }
 
-  export type HorarioDisponivelOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "barbeiroId" | "diaSemana" | "horaInicio" | "horaFim" | "almocoInicio" | "almocoFim", ExtArgs["result"]["horarioDisponivel"]>
+  export type HorarioDisponivelOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "barbeiroId" | "diaSemana" | "horaInicio" | "horaFim" | "almocoInicio" | "almocoFim" | "createdAt" | "updatedAt", ExtArgs["result"]["horarioDisponivel"]>
   export type HorarioDisponivelInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     barbeiro?: boolean | BarbeiroDefaultArgs<ExtArgs>
   }
@@ -5748,6 +6974,8 @@ export namespace Prisma {
       horaFim: string
       almocoInicio: string | null
       almocoFim: string | null
+      createdAt: Date
+      updatedAt: Date
     }, ExtArgs["result"]["horarioDisponivel"]>
     composites: {}
   }
@@ -6179,6 +7407,8 @@ export namespace Prisma {
     readonly horaFim: FieldRef<"HorarioDisponivel", 'String'>
     readonly almocoInicio: FieldRef<"HorarioDisponivel", 'String'>
     readonly almocoFim: FieldRef<"HorarioDisponivel", 'String'>
+    readonly createdAt: FieldRef<"HorarioDisponivel", 'DateTime'>
+    readonly updatedAt: FieldRef<"HorarioDisponivel", 'DateTime'>
   }
     
 
@@ -7824,7 +9054,7 @@ export namespace Prisma {
     horario: string | null
     nomeCliente: string | null
     telefoneCliente: string | null
-    status: string | null
+    status: $Enums.StatusAgendamento | null
     guestTokenHash: string | null
     lembreteEnviado: boolean | null
     userId: string | null
@@ -7841,7 +9071,7 @@ export namespace Prisma {
     horario: string | null
     nomeCliente: string | null
     telefoneCliente: string | null
-    status: string | null
+    status: $Enums.StatusAgendamento | null
     guestTokenHash: string | null
     lembreteEnviado: boolean | null
     userId: string | null
@@ -8001,7 +9231,7 @@ export namespace Prisma {
     horario: string
     nomeCliente: string
     telefoneCliente: string
-    status: string
+    status: $Enums.StatusAgendamento
     guestTokenHash: string | null
     lembreteEnviado: boolean
     userId: string | null
@@ -8143,7 +9373,7 @@ export namespace Prisma {
       horario: string
       nomeCliente: string
       telefoneCliente: string
-      status: string
+      status: $Enums.StatusAgendamento
       guestTokenHash: string | null
       lembreteEnviado: boolean
       userId: string | null
@@ -8584,7 +9814,7 @@ export namespace Prisma {
     readonly horario: FieldRef<"Agendamento", 'String'>
     readonly nomeCliente: FieldRef<"Agendamento", 'String'>
     readonly telefoneCliente: FieldRef<"Agendamento", 'String'>
-    readonly status: FieldRef<"Agendamento", 'String'>
+    readonly status: FieldRef<"Agendamento", 'StatusAgendamento'>
     readonly guestTokenHash: FieldRef<"Agendamento", 'String'>
     readonly lembreteEnviado: FieldRef<"Agendamento", 'Boolean'>
     readonly userId: FieldRef<"Agendamento", 'String'>
@@ -9100,6 +10330,18 @@ export namespace Prisma {
   export type BarbeariaScalarFieldEnum = (typeof BarbeariaScalarFieldEnum)[keyof typeof BarbeariaScalarFieldEnum]
 
 
+  export const AcessoEquipeScalarFieldEnum: {
+    barbeiroId: 'barbeiroId',
+    usuario: 'usuario',
+    senhaHash: 'senhaHash',
+    provisoria: 'provisoria',
+    sessaoHash: 'sessaoHash',
+    sessaoExpira: 'sessaoExpira'
+  };
+
+  export type AcessoEquipeScalarFieldEnum = (typeof AcessoEquipeScalarFieldEnum)[keyof typeof AcessoEquipeScalarFieldEnum]
+
+
   export const BarbeiroScalarFieldEnum: {
     id: 'id',
     nome: 'nome',
@@ -9120,7 +10362,9 @@ export namespace Prisma {
     horaInicio: 'horaInicio',
     horaFim: 'horaFim',
     almocoInicio: 'almocoInicio',
-    almocoFim: 'almocoFim'
+    almocoFim: 'almocoFim',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
   };
 
   export type HorarioDisponivelScalarFieldEnum = (typeof HorarioDisponivelScalarFieldEnum)[keyof typeof HorarioDisponivelScalarFieldEnum]
@@ -9278,6 +10522,20 @@ export namespace Prisma {
    * Reference to a field of type 'Float[]'
    */
   export type ListFloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'StatusAgendamento'
+   */
+  export type EnumStatusAgendamentoFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'StatusAgendamento'>
+    
+
+
+  /**
+   * Reference to a field of type 'StatusAgendamento[]'
+   */
+  export type ListEnumStatusAgendamentoFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'StatusAgendamento[]'>
     
   /**
    * Deep Input Types
@@ -9575,6 +10833,66 @@ export namespace Prisma {
     updatedAt?: DateTimeWithAggregatesFilter<"Barbearia"> | Date | string
   }
 
+  export type AcessoEquipeWhereInput = {
+    AND?: AcessoEquipeWhereInput | AcessoEquipeWhereInput[]
+    OR?: AcessoEquipeWhereInput[]
+    NOT?: AcessoEquipeWhereInput | AcessoEquipeWhereInput[]
+    barbeiroId?: StringFilter<"AcessoEquipe"> | string
+    usuario?: StringFilter<"AcessoEquipe"> | string
+    senhaHash?: StringFilter<"AcessoEquipe"> | string
+    provisoria?: BoolFilter<"AcessoEquipe"> | boolean
+    sessaoHash?: StringNullableFilter<"AcessoEquipe"> | string | null
+    sessaoExpira?: DateTimeNullableFilter<"AcessoEquipe"> | Date | string | null
+    barbeiro?: XOR<BarbeiroScalarRelationFilter, BarbeiroWhereInput>
+  }
+
+  export type AcessoEquipeOrderByWithRelationInput = {
+    barbeiroId?: SortOrder
+    usuario?: SortOrder
+    senhaHash?: SortOrder
+    provisoria?: SortOrder
+    sessaoHash?: SortOrderInput | SortOrder
+    sessaoExpira?: SortOrderInput | SortOrder
+    barbeiro?: BarbeiroOrderByWithRelationInput
+  }
+
+  export type AcessoEquipeWhereUniqueInput = Prisma.AtLeast<{
+    barbeiroId?: string
+    usuario?: string
+    sessaoHash?: string
+    AND?: AcessoEquipeWhereInput | AcessoEquipeWhereInput[]
+    OR?: AcessoEquipeWhereInput[]
+    NOT?: AcessoEquipeWhereInput | AcessoEquipeWhereInput[]
+    senhaHash?: StringFilter<"AcessoEquipe"> | string
+    provisoria?: BoolFilter<"AcessoEquipe"> | boolean
+    sessaoExpira?: DateTimeNullableFilter<"AcessoEquipe"> | Date | string | null
+    barbeiro?: XOR<BarbeiroScalarRelationFilter, BarbeiroWhereInput>
+  }, "barbeiroId" | "usuario" | "sessaoHash">
+
+  export type AcessoEquipeOrderByWithAggregationInput = {
+    barbeiroId?: SortOrder
+    usuario?: SortOrder
+    senhaHash?: SortOrder
+    provisoria?: SortOrder
+    sessaoHash?: SortOrderInput | SortOrder
+    sessaoExpira?: SortOrderInput | SortOrder
+    _count?: AcessoEquipeCountOrderByAggregateInput
+    _max?: AcessoEquipeMaxOrderByAggregateInput
+    _min?: AcessoEquipeMinOrderByAggregateInput
+  }
+
+  export type AcessoEquipeScalarWhereWithAggregatesInput = {
+    AND?: AcessoEquipeScalarWhereWithAggregatesInput | AcessoEquipeScalarWhereWithAggregatesInput[]
+    OR?: AcessoEquipeScalarWhereWithAggregatesInput[]
+    NOT?: AcessoEquipeScalarWhereWithAggregatesInput | AcessoEquipeScalarWhereWithAggregatesInput[]
+    barbeiroId?: StringWithAggregatesFilter<"AcessoEquipe"> | string
+    usuario?: StringWithAggregatesFilter<"AcessoEquipe"> | string
+    senhaHash?: StringWithAggregatesFilter<"AcessoEquipe"> | string
+    provisoria?: BoolWithAggregatesFilter<"AcessoEquipe"> | boolean
+    sessaoHash?: StringNullableWithAggregatesFilter<"AcessoEquipe"> | string | null
+    sessaoExpira?: DateTimeNullableWithAggregatesFilter<"AcessoEquipe"> | Date | string | null
+  }
+
   export type BarbeiroWhereInput = {
     AND?: BarbeiroWhereInput | BarbeiroWhereInput[]
     OR?: BarbeiroWhereInput[]
@@ -9586,6 +10904,7 @@ export namespace Prisma {
     ativo?: BoolFilter<"Barbeiro"> | boolean
     createdAt?: DateTimeFilter<"Barbeiro"> | Date | string
     updatedAt?: DateTimeFilter<"Barbeiro"> | Date | string
+    acesso?: XOR<AcessoEquipeNullableScalarRelationFilter, AcessoEquipeWhereInput> | null
     barbearia?: XOR<BarbeariaScalarRelationFilter, BarbeariaWhereInput>
     servicos?: ServicoListRelationFilter
     horarios?: HorarioDisponivelListRelationFilter
@@ -9600,6 +10919,7 @@ export namespace Prisma {
     ativo?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+    acesso?: AcessoEquipeOrderByWithRelationInput
     barbearia?: BarbeariaOrderByWithRelationInput
     servicos?: ServicoOrderByRelationAggregateInput
     horarios?: HorarioDisponivelOrderByRelationAggregateInput
@@ -9617,6 +10937,7 @@ export namespace Prisma {
     ativo?: BoolFilter<"Barbeiro"> | boolean
     createdAt?: DateTimeFilter<"Barbeiro"> | Date | string
     updatedAt?: DateTimeFilter<"Barbeiro"> | Date | string
+    acesso?: XOR<AcessoEquipeNullableScalarRelationFilter, AcessoEquipeWhereInput> | null
     barbearia?: XOR<BarbeariaScalarRelationFilter, BarbeariaWhereInput>
     servicos?: ServicoListRelationFilter
     horarios?: HorarioDisponivelListRelationFilter
@@ -9660,6 +10981,8 @@ export namespace Prisma {
     horaFim?: StringFilter<"HorarioDisponivel"> | string
     almocoInicio?: StringNullableFilter<"HorarioDisponivel"> | string | null
     almocoFim?: StringNullableFilter<"HorarioDisponivel"> | string | null
+    createdAt?: DateTimeFilter<"HorarioDisponivel"> | Date | string
+    updatedAt?: DateTimeFilter<"HorarioDisponivel"> | Date | string
     barbeiro?: XOR<BarbeiroScalarRelationFilter, BarbeiroWhereInput>
   }
 
@@ -9671,12 +10994,13 @@ export namespace Prisma {
     horaFim?: SortOrder
     almocoInicio?: SortOrderInput | SortOrder
     almocoFim?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
     barbeiro?: BarbeiroOrderByWithRelationInput
   }
 
   export type HorarioDisponivelWhereUniqueInput = Prisma.AtLeast<{
     id?: string
-    barbeiroId_diaSemana?: HorarioDisponivelBarbeiroIdDiaSemanaCompoundUniqueInput
     AND?: HorarioDisponivelWhereInput | HorarioDisponivelWhereInput[]
     OR?: HorarioDisponivelWhereInput[]
     NOT?: HorarioDisponivelWhereInput | HorarioDisponivelWhereInput[]
@@ -9686,8 +11010,10 @@ export namespace Prisma {
     horaFim?: StringFilter<"HorarioDisponivel"> | string
     almocoInicio?: StringNullableFilter<"HorarioDisponivel"> | string | null
     almocoFim?: StringNullableFilter<"HorarioDisponivel"> | string | null
+    createdAt?: DateTimeFilter<"HorarioDisponivel"> | Date | string
+    updatedAt?: DateTimeFilter<"HorarioDisponivel"> | Date | string
     barbeiro?: XOR<BarbeiroScalarRelationFilter, BarbeiroWhereInput>
-  }, "id" | "barbeiroId_diaSemana">
+  }, "id">
 
   export type HorarioDisponivelOrderByWithAggregationInput = {
     id?: SortOrder
@@ -9697,6 +11023,8 @@ export namespace Prisma {
     horaFim?: SortOrder
     almocoInicio?: SortOrderInput | SortOrder
     almocoFim?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
     _count?: HorarioDisponivelCountOrderByAggregateInput
     _avg?: HorarioDisponivelAvgOrderByAggregateInput
     _max?: HorarioDisponivelMaxOrderByAggregateInput
@@ -9715,6 +11043,8 @@ export namespace Prisma {
     horaFim?: StringWithAggregatesFilter<"HorarioDisponivel"> | string
     almocoInicio?: StringNullableWithAggregatesFilter<"HorarioDisponivel"> | string | null
     almocoFim?: StringNullableWithAggregatesFilter<"HorarioDisponivel"> | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"HorarioDisponivel"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"HorarioDisponivel"> | Date | string
   }
 
   export type ServicoWhereInput = {
@@ -9809,7 +11139,7 @@ export namespace Prisma {
     horario?: StringFilter<"Agendamento"> | string
     nomeCliente?: StringFilter<"Agendamento"> | string
     telefoneCliente?: StringFilter<"Agendamento"> | string
-    status?: StringFilter<"Agendamento"> | string
+    status?: EnumStatusAgendamentoFilter<"Agendamento"> | $Enums.StatusAgendamento
     guestTokenHash?: StringNullableFilter<"Agendamento"> | string | null
     lembreteEnviado?: BoolFilter<"Agendamento"> | boolean
     userId?: StringNullableFilter<"Agendamento"> | string | null
@@ -9854,7 +11184,7 @@ export namespace Prisma {
     horario?: StringFilter<"Agendamento"> | string
     nomeCliente?: StringFilter<"Agendamento"> | string
     telefoneCliente?: StringFilter<"Agendamento"> | string
-    status?: StringFilter<"Agendamento"> | string
+    status?: EnumStatusAgendamentoFilter<"Agendamento"> | $Enums.StatusAgendamento
     guestTokenHash?: StringNullableFilter<"Agendamento"> | string | null
     lembreteEnviado?: BoolFilter<"Agendamento"> | boolean
     userId?: StringNullableFilter<"Agendamento"> | string | null
@@ -9898,7 +11228,7 @@ export namespace Prisma {
     horario?: StringWithAggregatesFilter<"Agendamento"> | string
     nomeCliente?: StringWithAggregatesFilter<"Agendamento"> | string
     telefoneCliente?: StringWithAggregatesFilter<"Agendamento"> | string
-    status?: StringWithAggregatesFilter<"Agendamento"> | string
+    status?: EnumStatusAgendamentoWithAggregatesFilter<"Agendamento"> | $Enums.StatusAgendamento
     guestTokenHash?: StringNullableWithAggregatesFilter<"Agendamento"> | string | null
     lembreteEnviado?: BoolWithAggregatesFilter<"Agendamento"> | boolean
     userId?: StringNullableWithAggregatesFilter<"Agendamento"> | string | null
@@ -10271,6 +11601,68 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type AcessoEquipeCreateInput = {
+    usuario: string
+    senhaHash: string
+    provisoria?: boolean
+    sessaoHash?: string | null
+    sessaoExpira?: Date | string | null
+    barbeiro: BarbeiroCreateNestedOneWithoutAcessoInput
+  }
+
+  export type AcessoEquipeUncheckedCreateInput = {
+    barbeiroId: string
+    usuario: string
+    senhaHash: string
+    provisoria?: boolean
+    sessaoHash?: string | null
+    sessaoExpira?: Date | string | null
+  }
+
+  export type AcessoEquipeUpdateInput = {
+    usuario?: StringFieldUpdateOperationsInput | string
+    senhaHash?: StringFieldUpdateOperationsInput | string
+    provisoria?: BoolFieldUpdateOperationsInput | boolean
+    sessaoHash?: NullableStringFieldUpdateOperationsInput | string | null
+    sessaoExpira?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    barbeiro?: BarbeiroUpdateOneRequiredWithoutAcessoNestedInput
+  }
+
+  export type AcessoEquipeUncheckedUpdateInput = {
+    barbeiroId?: StringFieldUpdateOperationsInput | string
+    usuario?: StringFieldUpdateOperationsInput | string
+    senhaHash?: StringFieldUpdateOperationsInput | string
+    provisoria?: BoolFieldUpdateOperationsInput | boolean
+    sessaoHash?: NullableStringFieldUpdateOperationsInput | string | null
+    sessaoExpira?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type AcessoEquipeCreateManyInput = {
+    barbeiroId: string
+    usuario: string
+    senhaHash: string
+    provisoria?: boolean
+    sessaoHash?: string | null
+    sessaoExpira?: Date | string | null
+  }
+
+  export type AcessoEquipeUpdateManyMutationInput = {
+    usuario?: StringFieldUpdateOperationsInput | string
+    senhaHash?: StringFieldUpdateOperationsInput | string
+    provisoria?: BoolFieldUpdateOperationsInput | boolean
+    sessaoHash?: NullableStringFieldUpdateOperationsInput | string | null
+    sessaoExpira?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type AcessoEquipeUncheckedUpdateManyInput = {
+    barbeiroId?: StringFieldUpdateOperationsInput | string
+    usuario?: StringFieldUpdateOperationsInput | string
+    senhaHash?: StringFieldUpdateOperationsInput | string
+    provisoria?: BoolFieldUpdateOperationsInput | boolean
+    sessaoHash?: NullableStringFieldUpdateOperationsInput | string | null
+    sessaoExpira?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
   export type BarbeiroCreateInput = {
     id?: string
     nome: string
@@ -10278,6 +11670,7 @@ export namespace Prisma {
     ativo?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
+    acesso?: AcessoEquipeCreateNestedOneWithoutBarbeiroInput
     barbearia: BarbeariaCreateNestedOneWithoutBarbeirosInput
     servicos?: ServicoCreateNestedManyWithoutBarbeiroInput
     horarios?: HorarioDisponivelCreateNestedManyWithoutBarbeiroInput
@@ -10292,6 +11685,7 @@ export namespace Prisma {
     ativo?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
+    acesso?: AcessoEquipeUncheckedCreateNestedOneWithoutBarbeiroInput
     servicos?: ServicoUncheckedCreateNestedManyWithoutBarbeiroInput
     horarios?: HorarioDisponivelUncheckedCreateNestedManyWithoutBarbeiroInput
     agendamentos?: AgendamentoUncheckedCreateNestedManyWithoutBarbeiroInput
@@ -10304,6 +11698,7 @@ export namespace Prisma {
     ativo?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    acesso?: AcessoEquipeUpdateOneWithoutBarbeiroNestedInput
     barbearia?: BarbeariaUpdateOneRequiredWithoutBarbeirosNestedInput
     servicos?: ServicoUpdateManyWithoutBarbeiroNestedInput
     horarios?: HorarioDisponivelUpdateManyWithoutBarbeiroNestedInput
@@ -10318,6 +11713,7 @@ export namespace Prisma {
     ativo?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    acesso?: AcessoEquipeUncheckedUpdateOneWithoutBarbeiroNestedInput
     servicos?: ServicoUncheckedUpdateManyWithoutBarbeiroNestedInput
     horarios?: HorarioDisponivelUncheckedUpdateManyWithoutBarbeiroNestedInput
     agendamentos?: AgendamentoUncheckedUpdateManyWithoutBarbeiroNestedInput
@@ -10359,6 +11755,8 @@ export namespace Prisma {
     horaFim: string
     almocoInicio?: string | null
     almocoFim?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
     barbeiro: BarbeiroCreateNestedOneWithoutHorariosInput
   }
 
@@ -10370,6 +11768,8 @@ export namespace Prisma {
     horaFim: string
     almocoInicio?: string | null
     almocoFim?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
   }
 
   export type HorarioDisponivelUpdateInput = {
@@ -10379,6 +11779,8 @@ export namespace Prisma {
     horaFim?: StringFieldUpdateOperationsInput | string
     almocoInicio?: NullableStringFieldUpdateOperationsInput | string | null
     almocoFim?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     barbeiro?: BarbeiroUpdateOneRequiredWithoutHorariosNestedInput
   }
 
@@ -10390,6 +11792,8 @@ export namespace Prisma {
     horaFim?: StringFieldUpdateOperationsInput | string
     almocoInicio?: NullableStringFieldUpdateOperationsInput | string | null
     almocoFim?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type HorarioDisponivelCreateManyInput = {
@@ -10400,6 +11804,8 @@ export namespace Prisma {
     horaFim: string
     almocoInicio?: string | null
     almocoFim?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
   }
 
   export type HorarioDisponivelUpdateManyMutationInput = {
@@ -10409,6 +11815,8 @@ export namespace Prisma {
     horaFim?: StringFieldUpdateOperationsInput | string
     almocoInicio?: NullableStringFieldUpdateOperationsInput | string | null
     almocoFim?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type HorarioDisponivelUncheckedUpdateManyInput = {
@@ -10419,6 +11827,8 @@ export namespace Prisma {
     horaFim?: StringFieldUpdateOperationsInput | string
     almocoInicio?: NullableStringFieldUpdateOperationsInput | string | null
     almocoFim?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type ServicoCreateInput = {
@@ -10513,7 +11923,7 @@ export namespace Prisma {
     horario: string
     nomeCliente: string
     telefoneCliente: string
-    status?: string
+    status?: $Enums.StatusAgendamento
     guestTokenHash?: string | null
     lembreteEnviado?: boolean
     createdAt?: Date | string
@@ -10530,7 +11940,7 @@ export namespace Prisma {
     horario: string
     nomeCliente: string
     telefoneCliente: string
-    status?: string
+    status?: $Enums.StatusAgendamento
     guestTokenHash?: string | null
     lembreteEnviado?: boolean
     userId?: string | null
@@ -10547,7 +11957,7 @@ export namespace Prisma {
     horario?: StringFieldUpdateOperationsInput | string
     nomeCliente?: StringFieldUpdateOperationsInput | string
     telefoneCliente?: StringFieldUpdateOperationsInput | string
-    status?: StringFieldUpdateOperationsInput | string
+    status?: EnumStatusAgendamentoFieldUpdateOperationsInput | $Enums.StatusAgendamento
     guestTokenHash?: NullableStringFieldUpdateOperationsInput | string | null
     lembreteEnviado?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -10564,7 +11974,7 @@ export namespace Prisma {
     horario?: StringFieldUpdateOperationsInput | string
     nomeCliente?: StringFieldUpdateOperationsInput | string
     telefoneCliente?: StringFieldUpdateOperationsInput | string
-    status?: StringFieldUpdateOperationsInput | string
+    status?: EnumStatusAgendamentoFieldUpdateOperationsInput | $Enums.StatusAgendamento
     guestTokenHash?: NullableStringFieldUpdateOperationsInput | string | null
     lembreteEnviado?: BoolFieldUpdateOperationsInput | boolean
     userId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -10581,7 +11991,7 @@ export namespace Prisma {
     horario: string
     nomeCliente: string
     telefoneCliente: string
-    status?: string
+    status?: $Enums.StatusAgendamento
     guestTokenHash?: string | null
     lembreteEnviado?: boolean
     userId?: string | null
@@ -10598,7 +12008,7 @@ export namespace Prisma {
     horario?: StringFieldUpdateOperationsInput | string
     nomeCliente?: StringFieldUpdateOperationsInput | string
     telefoneCliente?: StringFieldUpdateOperationsInput | string
-    status?: StringFieldUpdateOperationsInput | string
+    status?: EnumStatusAgendamentoFieldUpdateOperationsInput | $Enums.StatusAgendamento
     guestTokenHash?: NullableStringFieldUpdateOperationsInput | string | null
     lembreteEnviado?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -10611,7 +12021,7 @@ export namespace Prisma {
     horario?: StringFieldUpdateOperationsInput | string
     nomeCliente?: StringFieldUpdateOperationsInput | string
     telefoneCliente?: StringFieldUpdateOperationsInput | string
-    status?: StringFieldUpdateOperationsInput | string
+    status?: EnumStatusAgendamentoFieldUpdateOperationsInput | $Enums.StatusAgendamento
     guestTokenHash?: NullableStringFieldUpdateOperationsInput | string | null
     lembreteEnviado?: BoolFieldUpdateOperationsInput | boolean
     userId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -11062,6 +12472,43 @@ export namespace Prisma {
     _max?: NestedFloatNullableFilter<$PrismaModel>
   }
 
+  export type BarbeiroScalarRelationFilter = {
+    is?: BarbeiroWhereInput
+    isNot?: BarbeiroWhereInput
+  }
+
+  export type AcessoEquipeCountOrderByAggregateInput = {
+    barbeiroId?: SortOrder
+    usuario?: SortOrder
+    senhaHash?: SortOrder
+    provisoria?: SortOrder
+    sessaoHash?: SortOrder
+    sessaoExpira?: SortOrder
+  }
+
+  export type AcessoEquipeMaxOrderByAggregateInput = {
+    barbeiroId?: SortOrder
+    usuario?: SortOrder
+    senhaHash?: SortOrder
+    provisoria?: SortOrder
+    sessaoHash?: SortOrder
+    sessaoExpira?: SortOrder
+  }
+
+  export type AcessoEquipeMinOrderByAggregateInput = {
+    barbeiroId?: SortOrder
+    usuario?: SortOrder
+    senhaHash?: SortOrder
+    provisoria?: SortOrder
+    sessaoHash?: SortOrder
+    sessaoExpira?: SortOrder
+  }
+
+  export type AcessoEquipeNullableScalarRelationFilter = {
+    is?: AcessoEquipeWhereInput | null
+    isNot?: AcessoEquipeWhereInput | null
+  }
+
   export type BarbeariaScalarRelationFilter = {
     is?: BarbeariaWhereInput
     isNot?: BarbeariaWhereInput
@@ -11107,16 +12554,6 @@ export namespace Prisma {
     updatedAt?: SortOrder
   }
 
-  export type BarbeiroScalarRelationFilter = {
-    is?: BarbeiroWhereInput
-    isNot?: BarbeiroWhereInput
-  }
-
-  export type HorarioDisponivelBarbeiroIdDiaSemanaCompoundUniqueInput = {
-    barbeiroId: string
-    diaSemana: number
-  }
-
   export type HorarioDisponivelCountOrderByAggregateInput = {
     id?: SortOrder
     barbeiroId?: SortOrder
@@ -11125,6 +12562,8 @@ export namespace Prisma {
     horaFim?: SortOrder
     almocoInicio?: SortOrder
     almocoFim?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
   }
 
   export type HorarioDisponivelAvgOrderByAggregateInput = {
@@ -11139,6 +12578,8 @@ export namespace Prisma {
     horaFim?: SortOrder
     almocoInicio?: SortOrder
     almocoFim?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
   }
 
   export type HorarioDisponivelMinOrderByAggregateInput = {
@@ -11149,6 +12590,8 @@ export namespace Prisma {
     horaFim?: SortOrder
     almocoInicio?: SortOrder
     almocoFim?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
   }
 
   export type HorarioDisponivelSumOrderByAggregateInput = {
@@ -11233,6 +12676,13 @@ export namespace Prisma {
     _max?: NestedFloatFilter<$PrismaModel>
   }
 
+  export type EnumStatusAgendamentoFilter<$PrismaModel = never> = {
+    equals?: $Enums.StatusAgendamento | EnumStatusAgendamentoFieldRefInput<$PrismaModel>
+    in?: $Enums.StatusAgendamento[] | ListEnumStatusAgendamentoFieldRefInput<$PrismaModel>
+    notIn?: $Enums.StatusAgendamento[] | ListEnumStatusAgendamentoFieldRefInput<$PrismaModel>
+    not?: NestedEnumStatusAgendamentoFilter<$PrismaModel> | $Enums.StatusAgendamento
+  }
+
   export type UserNullableScalarRelationFilter = {
     is?: UserWhereInput | null
     isNot?: UserWhereInput | null
@@ -11292,6 +12742,16 @@ export namespace Prisma {
     servicoId?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+  }
+
+  export type EnumStatusAgendamentoWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.StatusAgendamento | EnumStatusAgendamentoFieldRefInput<$PrismaModel>
+    in?: $Enums.StatusAgendamento[] | ListEnumStatusAgendamentoFieldRefInput<$PrismaModel>
+    notIn?: $Enums.StatusAgendamento[] | ListEnumStatusAgendamentoFieldRefInput<$PrismaModel>
+    not?: NestedEnumStatusAgendamentoWithAggregatesFilter<$PrismaModel> | $Enums.StatusAgendamento
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumStatusAgendamentoFilter<$PrismaModel>
+    _max?: NestedEnumStatusAgendamentoFilter<$PrismaModel>
   }
 
   export type BarbeariaCreateNestedManyWithoutOwnerInput = {
@@ -11571,6 +13031,26 @@ export namespace Prisma {
     deleteMany?: AgendamentoScalarWhereInput | AgendamentoScalarWhereInput[]
   }
 
+  export type BarbeiroCreateNestedOneWithoutAcessoInput = {
+    create?: XOR<BarbeiroCreateWithoutAcessoInput, BarbeiroUncheckedCreateWithoutAcessoInput>
+    connectOrCreate?: BarbeiroCreateOrConnectWithoutAcessoInput
+    connect?: BarbeiroWhereUniqueInput
+  }
+
+  export type BarbeiroUpdateOneRequiredWithoutAcessoNestedInput = {
+    create?: XOR<BarbeiroCreateWithoutAcessoInput, BarbeiroUncheckedCreateWithoutAcessoInput>
+    connectOrCreate?: BarbeiroCreateOrConnectWithoutAcessoInput
+    upsert?: BarbeiroUpsertWithoutAcessoInput
+    connect?: BarbeiroWhereUniqueInput
+    update?: XOR<XOR<BarbeiroUpdateToOneWithWhereWithoutAcessoInput, BarbeiroUpdateWithoutAcessoInput>, BarbeiroUncheckedUpdateWithoutAcessoInput>
+  }
+
+  export type AcessoEquipeCreateNestedOneWithoutBarbeiroInput = {
+    create?: XOR<AcessoEquipeCreateWithoutBarbeiroInput, AcessoEquipeUncheckedCreateWithoutBarbeiroInput>
+    connectOrCreate?: AcessoEquipeCreateOrConnectWithoutBarbeiroInput
+    connect?: AcessoEquipeWhereUniqueInput
+  }
+
   export type BarbeariaCreateNestedOneWithoutBarbeirosInput = {
     create?: XOR<BarbeariaCreateWithoutBarbeirosInput, BarbeariaUncheckedCreateWithoutBarbeirosInput>
     connectOrCreate?: BarbeariaCreateOrConnectWithoutBarbeirosInput
@@ -11598,6 +13078,12 @@ export namespace Prisma {
     connect?: AgendamentoWhereUniqueInput | AgendamentoWhereUniqueInput[]
   }
 
+  export type AcessoEquipeUncheckedCreateNestedOneWithoutBarbeiroInput = {
+    create?: XOR<AcessoEquipeCreateWithoutBarbeiroInput, AcessoEquipeUncheckedCreateWithoutBarbeiroInput>
+    connectOrCreate?: AcessoEquipeCreateOrConnectWithoutBarbeiroInput
+    connect?: AcessoEquipeWhereUniqueInput
+  }
+
   export type ServicoUncheckedCreateNestedManyWithoutBarbeiroInput = {
     create?: XOR<ServicoCreateWithoutBarbeiroInput, ServicoUncheckedCreateWithoutBarbeiroInput> | ServicoCreateWithoutBarbeiroInput[] | ServicoUncheckedCreateWithoutBarbeiroInput[]
     connectOrCreate?: ServicoCreateOrConnectWithoutBarbeiroInput | ServicoCreateOrConnectWithoutBarbeiroInput[]
@@ -11617,6 +13103,16 @@ export namespace Prisma {
     connectOrCreate?: AgendamentoCreateOrConnectWithoutBarbeiroInput | AgendamentoCreateOrConnectWithoutBarbeiroInput[]
     createMany?: AgendamentoCreateManyBarbeiroInputEnvelope
     connect?: AgendamentoWhereUniqueInput | AgendamentoWhereUniqueInput[]
+  }
+
+  export type AcessoEquipeUpdateOneWithoutBarbeiroNestedInput = {
+    create?: XOR<AcessoEquipeCreateWithoutBarbeiroInput, AcessoEquipeUncheckedCreateWithoutBarbeiroInput>
+    connectOrCreate?: AcessoEquipeCreateOrConnectWithoutBarbeiroInput
+    upsert?: AcessoEquipeUpsertWithoutBarbeiroInput
+    disconnect?: AcessoEquipeWhereInput | boolean
+    delete?: AcessoEquipeWhereInput | boolean
+    connect?: AcessoEquipeWhereUniqueInput
+    update?: XOR<XOR<AcessoEquipeUpdateToOneWithWhereWithoutBarbeiroInput, AcessoEquipeUpdateWithoutBarbeiroInput>, AcessoEquipeUncheckedUpdateWithoutBarbeiroInput>
   }
 
   export type BarbeariaUpdateOneRequiredWithoutBarbeirosNestedInput = {
@@ -11667,6 +13163,16 @@ export namespace Prisma {
     update?: AgendamentoUpdateWithWhereUniqueWithoutBarbeiroInput | AgendamentoUpdateWithWhereUniqueWithoutBarbeiroInput[]
     updateMany?: AgendamentoUpdateManyWithWhereWithoutBarbeiroInput | AgendamentoUpdateManyWithWhereWithoutBarbeiroInput[]
     deleteMany?: AgendamentoScalarWhereInput | AgendamentoScalarWhereInput[]
+  }
+
+  export type AcessoEquipeUncheckedUpdateOneWithoutBarbeiroNestedInput = {
+    create?: XOR<AcessoEquipeCreateWithoutBarbeiroInput, AcessoEquipeUncheckedCreateWithoutBarbeiroInput>
+    connectOrCreate?: AcessoEquipeCreateOrConnectWithoutBarbeiroInput
+    upsert?: AcessoEquipeUpsertWithoutBarbeiroInput
+    disconnect?: AcessoEquipeWhereInput | boolean
+    delete?: AcessoEquipeWhereInput | boolean
+    connect?: AcessoEquipeWhereUniqueInput
+    update?: XOR<XOR<AcessoEquipeUpdateToOneWithWhereWithoutBarbeiroInput, AcessoEquipeUpdateWithoutBarbeiroInput>, AcessoEquipeUncheckedUpdateWithoutBarbeiroInput>
   }
 
   export type ServicoUncheckedUpdateManyWithoutBarbeiroNestedInput = {
@@ -11827,6 +13333,10 @@ export namespace Prisma {
     create?: XOR<ServicoCreateWithoutAgendamentosInput, ServicoUncheckedCreateWithoutAgendamentosInput>
     connectOrCreate?: ServicoCreateOrConnectWithoutAgendamentosInput
     connect?: ServicoWhereUniqueInput
+  }
+
+  export type EnumStatusAgendamentoFieldUpdateOperationsInput = {
+    set?: $Enums.StatusAgendamento
   }
 
   export type UserUpdateOneWithoutAgendamentosNestedInput = {
@@ -12114,6 +13624,23 @@ export namespace Prisma {
     _max?: NestedFloatFilter<$PrismaModel>
   }
 
+  export type NestedEnumStatusAgendamentoFilter<$PrismaModel = never> = {
+    equals?: $Enums.StatusAgendamento | EnumStatusAgendamentoFieldRefInput<$PrismaModel>
+    in?: $Enums.StatusAgendamento[] | ListEnumStatusAgendamentoFieldRefInput<$PrismaModel>
+    notIn?: $Enums.StatusAgendamento[] | ListEnumStatusAgendamentoFieldRefInput<$PrismaModel>
+    not?: NestedEnumStatusAgendamentoFilter<$PrismaModel> | $Enums.StatusAgendamento
+  }
+
+  export type NestedEnumStatusAgendamentoWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.StatusAgendamento | EnumStatusAgendamentoFieldRefInput<$PrismaModel>
+    in?: $Enums.StatusAgendamento[] | ListEnumStatusAgendamentoFieldRefInput<$PrismaModel>
+    notIn?: $Enums.StatusAgendamento[] | ListEnumStatusAgendamentoFieldRefInput<$PrismaModel>
+    not?: NestedEnumStatusAgendamentoWithAggregatesFilter<$PrismaModel> | $Enums.StatusAgendamento
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumStatusAgendamentoFilter<$PrismaModel>
+    _max?: NestedEnumStatusAgendamentoFilter<$PrismaModel>
+  }
+
   export type BarbeariaCreateWithoutOwnerInput = {
     id?: string
     nome: string
@@ -12182,7 +13709,7 @@ export namespace Prisma {
     horario: string
     nomeCliente: string
     telefoneCliente: string
-    status?: string
+    status?: $Enums.StatusAgendamento
     guestTokenHash?: string | null
     lembreteEnviado?: boolean
     createdAt?: Date | string
@@ -12198,7 +13725,7 @@ export namespace Prisma {
     horario: string
     nomeCliente: string
     telefoneCliente: string
-    status?: string
+    status?: $Enums.StatusAgendamento
     guestTokenHash?: string | null
     lembreteEnviado?: boolean
     barbeariaId: string
@@ -12286,7 +13813,7 @@ export namespace Prisma {
     horario?: StringFilter<"Agendamento"> | string
     nomeCliente?: StringFilter<"Agendamento"> | string
     telefoneCliente?: StringFilter<"Agendamento"> | string
-    status?: StringFilter<"Agendamento"> | string
+    status?: EnumStatusAgendamentoFilter<"Agendamento"> | $Enums.StatusAgendamento
     guestTokenHash?: StringNullableFilter<"Agendamento"> | string | null
     lembreteEnviado?: BoolFilter<"Agendamento"> | boolean
     userId?: StringNullableFilter<"Agendamento"> | string | null
@@ -12361,6 +13888,7 @@ export namespace Prisma {
     ativo?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
+    acesso?: AcessoEquipeCreateNestedOneWithoutBarbeiroInput
     servicos?: ServicoCreateNestedManyWithoutBarbeiroInput
     horarios?: HorarioDisponivelCreateNestedManyWithoutBarbeiroInput
     agendamentos?: AgendamentoCreateNestedManyWithoutBarbeiroInput
@@ -12373,6 +13901,7 @@ export namespace Prisma {
     ativo?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
+    acesso?: AcessoEquipeUncheckedCreateNestedOneWithoutBarbeiroInput
     servicos?: ServicoUncheckedCreateNestedManyWithoutBarbeiroInput
     horarios?: HorarioDisponivelUncheckedCreateNestedManyWithoutBarbeiroInput
     agendamentos?: AgendamentoUncheckedCreateNestedManyWithoutBarbeiroInput
@@ -12428,7 +13957,7 @@ export namespace Prisma {
     horario: string
     nomeCliente: string
     telefoneCliente: string
-    status?: string
+    status?: $Enums.StatusAgendamento
     guestTokenHash?: string | null
     lembreteEnviado?: boolean
     createdAt?: Date | string
@@ -12444,7 +13973,7 @@ export namespace Prisma {
     horario: string
     nomeCliente: string
     telefoneCliente: string
-    status?: string
+    status?: $Enums.StatusAgendamento
     guestTokenHash?: string | null
     lembreteEnviado?: boolean
     userId?: string | null
@@ -12603,6 +14132,95 @@ export namespace Prisma {
     data: XOR<AgendamentoUpdateManyMutationInput, AgendamentoUncheckedUpdateManyWithoutBarbeariaInput>
   }
 
+  export type BarbeiroCreateWithoutAcessoInput = {
+    id?: string
+    nome: string
+    foto?: string | null
+    ativo?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    barbearia: BarbeariaCreateNestedOneWithoutBarbeirosInput
+    servicos?: ServicoCreateNestedManyWithoutBarbeiroInput
+    horarios?: HorarioDisponivelCreateNestedManyWithoutBarbeiroInput
+    agendamentos?: AgendamentoCreateNestedManyWithoutBarbeiroInput
+  }
+
+  export type BarbeiroUncheckedCreateWithoutAcessoInput = {
+    id?: string
+    nome: string
+    foto?: string | null
+    barbeariaId: string
+    ativo?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    servicos?: ServicoUncheckedCreateNestedManyWithoutBarbeiroInput
+    horarios?: HorarioDisponivelUncheckedCreateNestedManyWithoutBarbeiroInput
+    agendamentos?: AgendamentoUncheckedCreateNestedManyWithoutBarbeiroInput
+  }
+
+  export type BarbeiroCreateOrConnectWithoutAcessoInput = {
+    where: BarbeiroWhereUniqueInput
+    create: XOR<BarbeiroCreateWithoutAcessoInput, BarbeiroUncheckedCreateWithoutAcessoInput>
+  }
+
+  export type BarbeiroUpsertWithoutAcessoInput = {
+    update: XOR<BarbeiroUpdateWithoutAcessoInput, BarbeiroUncheckedUpdateWithoutAcessoInput>
+    create: XOR<BarbeiroCreateWithoutAcessoInput, BarbeiroUncheckedCreateWithoutAcessoInput>
+    where?: BarbeiroWhereInput
+  }
+
+  export type BarbeiroUpdateToOneWithWhereWithoutAcessoInput = {
+    where?: BarbeiroWhereInput
+    data: XOR<BarbeiroUpdateWithoutAcessoInput, BarbeiroUncheckedUpdateWithoutAcessoInput>
+  }
+
+  export type BarbeiroUpdateWithoutAcessoInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    nome?: StringFieldUpdateOperationsInput | string
+    foto?: NullableStringFieldUpdateOperationsInput | string | null
+    ativo?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    barbearia?: BarbeariaUpdateOneRequiredWithoutBarbeirosNestedInput
+    servicos?: ServicoUpdateManyWithoutBarbeiroNestedInput
+    horarios?: HorarioDisponivelUpdateManyWithoutBarbeiroNestedInput
+    agendamentos?: AgendamentoUpdateManyWithoutBarbeiroNestedInput
+  }
+
+  export type BarbeiroUncheckedUpdateWithoutAcessoInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    nome?: StringFieldUpdateOperationsInput | string
+    foto?: NullableStringFieldUpdateOperationsInput | string | null
+    barbeariaId?: StringFieldUpdateOperationsInput | string
+    ativo?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    servicos?: ServicoUncheckedUpdateManyWithoutBarbeiroNestedInput
+    horarios?: HorarioDisponivelUncheckedUpdateManyWithoutBarbeiroNestedInput
+    agendamentos?: AgendamentoUncheckedUpdateManyWithoutBarbeiroNestedInput
+  }
+
+  export type AcessoEquipeCreateWithoutBarbeiroInput = {
+    usuario: string
+    senhaHash: string
+    provisoria?: boolean
+    sessaoHash?: string | null
+    sessaoExpira?: Date | string | null
+  }
+
+  export type AcessoEquipeUncheckedCreateWithoutBarbeiroInput = {
+    usuario: string
+    senhaHash: string
+    provisoria?: boolean
+    sessaoHash?: string | null
+    sessaoExpira?: Date | string | null
+  }
+
+  export type AcessoEquipeCreateOrConnectWithoutBarbeiroInput = {
+    where: AcessoEquipeWhereUniqueInput
+    create: XOR<AcessoEquipeCreateWithoutBarbeiroInput, AcessoEquipeUncheckedCreateWithoutBarbeiroInput>
+  }
+
   export type BarbeariaCreateWithoutBarbeirosInput = {
     id?: string
     nome: string
@@ -12701,6 +14319,8 @@ export namespace Prisma {
     horaFim: string
     almocoInicio?: string | null
     almocoFim?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
   }
 
   export type HorarioDisponivelUncheckedCreateWithoutBarbeiroInput = {
@@ -12710,6 +14330,8 @@ export namespace Prisma {
     horaFim: string
     almocoInicio?: string | null
     almocoFim?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
   }
 
   export type HorarioDisponivelCreateOrConnectWithoutBarbeiroInput = {
@@ -12728,7 +14350,7 @@ export namespace Prisma {
     horario: string
     nomeCliente: string
     telefoneCliente: string
-    status?: string
+    status?: $Enums.StatusAgendamento
     guestTokenHash?: string | null
     lembreteEnviado?: boolean
     createdAt?: Date | string
@@ -12744,7 +14366,7 @@ export namespace Prisma {
     horario: string
     nomeCliente: string
     telefoneCliente: string
-    status?: string
+    status?: $Enums.StatusAgendamento
     guestTokenHash?: string | null
     lembreteEnviado?: boolean
     userId?: string | null
@@ -12762,6 +14384,33 @@ export namespace Prisma {
   export type AgendamentoCreateManyBarbeiroInputEnvelope = {
     data: AgendamentoCreateManyBarbeiroInput | AgendamentoCreateManyBarbeiroInput[]
     skipDuplicates?: boolean
+  }
+
+  export type AcessoEquipeUpsertWithoutBarbeiroInput = {
+    update: XOR<AcessoEquipeUpdateWithoutBarbeiroInput, AcessoEquipeUncheckedUpdateWithoutBarbeiroInput>
+    create: XOR<AcessoEquipeCreateWithoutBarbeiroInput, AcessoEquipeUncheckedCreateWithoutBarbeiroInput>
+    where?: AcessoEquipeWhereInput
+  }
+
+  export type AcessoEquipeUpdateToOneWithWhereWithoutBarbeiroInput = {
+    where?: AcessoEquipeWhereInput
+    data: XOR<AcessoEquipeUpdateWithoutBarbeiroInput, AcessoEquipeUncheckedUpdateWithoutBarbeiroInput>
+  }
+
+  export type AcessoEquipeUpdateWithoutBarbeiroInput = {
+    usuario?: StringFieldUpdateOperationsInput | string
+    senhaHash?: StringFieldUpdateOperationsInput | string
+    provisoria?: BoolFieldUpdateOperationsInput | boolean
+    sessaoHash?: NullableStringFieldUpdateOperationsInput | string | null
+    sessaoExpira?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type AcessoEquipeUncheckedUpdateWithoutBarbeiroInput = {
+    usuario?: StringFieldUpdateOperationsInput | string
+    senhaHash?: StringFieldUpdateOperationsInput | string
+    provisoria?: BoolFieldUpdateOperationsInput | boolean
+    sessaoHash?: NullableStringFieldUpdateOperationsInput | string | null
+    sessaoExpira?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
   export type BarbeariaUpsertWithoutBarbeirosInput = {
@@ -12870,6 +14519,8 @@ export namespace Prisma {
     horaFim?: StringFilter<"HorarioDisponivel"> | string
     almocoInicio?: StringNullableFilter<"HorarioDisponivel"> | string | null
     almocoFim?: StringNullableFilter<"HorarioDisponivel"> | string | null
+    createdAt?: DateTimeFilter<"HorarioDisponivel"> | Date | string
+    updatedAt?: DateTimeFilter<"HorarioDisponivel"> | Date | string
   }
 
   export type AgendamentoUpsertWithWhereUniqueWithoutBarbeiroInput = {
@@ -12895,6 +14546,7 @@ export namespace Prisma {
     ativo?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
+    acesso?: AcessoEquipeCreateNestedOneWithoutBarbeiroInput
     barbearia: BarbeariaCreateNestedOneWithoutBarbeirosInput
     servicos?: ServicoCreateNestedManyWithoutBarbeiroInput
     agendamentos?: AgendamentoCreateNestedManyWithoutBarbeiroInput
@@ -12908,6 +14560,7 @@ export namespace Prisma {
     ativo?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
+    acesso?: AcessoEquipeUncheckedCreateNestedOneWithoutBarbeiroInput
     servicos?: ServicoUncheckedCreateNestedManyWithoutBarbeiroInput
     agendamentos?: AgendamentoUncheckedCreateNestedManyWithoutBarbeiroInput
   }
@@ -12935,6 +14588,7 @@ export namespace Prisma {
     ativo?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    acesso?: AcessoEquipeUpdateOneWithoutBarbeiroNestedInput
     barbearia?: BarbeariaUpdateOneRequiredWithoutBarbeirosNestedInput
     servicos?: ServicoUpdateManyWithoutBarbeiroNestedInput
     agendamentos?: AgendamentoUpdateManyWithoutBarbeiroNestedInput
@@ -12948,6 +14602,7 @@ export namespace Prisma {
     ativo?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    acesso?: AcessoEquipeUncheckedUpdateOneWithoutBarbeiroNestedInput
     servicos?: ServicoUncheckedUpdateManyWithoutBarbeiroNestedInput
     agendamentos?: AgendamentoUncheckedUpdateManyWithoutBarbeiroNestedInput
   }
@@ -13016,6 +14671,7 @@ export namespace Prisma {
     ativo?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
+    acesso?: AcessoEquipeCreateNestedOneWithoutBarbeiroInput
     barbearia: BarbeariaCreateNestedOneWithoutBarbeirosInput
     horarios?: HorarioDisponivelCreateNestedManyWithoutBarbeiroInput
     agendamentos?: AgendamentoCreateNestedManyWithoutBarbeiroInput
@@ -13029,6 +14685,7 @@ export namespace Prisma {
     ativo?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
+    acesso?: AcessoEquipeUncheckedCreateNestedOneWithoutBarbeiroInput
     horarios?: HorarioDisponivelUncheckedCreateNestedManyWithoutBarbeiroInput
     agendamentos?: AgendamentoUncheckedCreateNestedManyWithoutBarbeiroInput
   }
@@ -13044,7 +14701,7 @@ export namespace Prisma {
     horario: string
     nomeCliente: string
     telefoneCliente: string
-    status?: string
+    status?: $Enums.StatusAgendamento
     guestTokenHash?: string | null
     lembreteEnviado?: boolean
     createdAt?: Date | string
@@ -13060,7 +14717,7 @@ export namespace Prisma {
     horario: string
     nomeCliente: string
     telefoneCliente: string
-    status?: string
+    status?: $Enums.StatusAgendamento
     guestTokenHash?: string | null
     lembreteEnviado?: boolean
     userId?: string | null
@@ -13161,6 +14818,7 @@ export namespace Prisma {
     ativo?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    acesso?: AcessoEquipeUpdateOneWithoutBarbeiroNestedInput
     barbearia?: BarbeariaUpdateOneRequiredWithoutBarbeirosNestedInput
     horarios?: HorarioDisponivelUpdateManyWithoutBarbeiroNestedInput
     agendamentos?: AgendamentoUpdateManyWithoutBarbeiroNestedInput
@@ -13174,6 +14832,7 @@ export namespace Prisma {
     ativo?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    acesso?: AcessoEquipeUncheckedUpdateOneWithoutBarbeiroNestedInput
     horarios?: HorarioDisponivelUncheckedUpdateManyWithoutBarbeiroNestedInput
     agendamentos?: AgendamentoUncheckedUpdateManyWithoutBarbeiroNestedInput
   }
@@ -13315,6 +14974,7 @@ export namespace Prisma {
     ativo?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
+    acesso?: AcessoEquipeCreateNestedOneWithoutBarbeiroInput
     barbearia: BarbeariaCreateNestedOneWithoutBarbeirosInput
     servicos?: ServicoCreateNestedManyWithoutBarbeiroInput
     horarios?: HorarioDisponivelCreateNestedManyWithoutBarbeiroInput
@@ -13328,6 +14988,7 @@ export namespace Prisma {
     ativo?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
+    acesso?: AcessoEquipeUncheckedCreateNestedOneWithoutBarbeiroInput
     servicos?: ServicoUncheckedCreateNestedManyWithoutBarbeiroInput
     horarios?: HorarioDisponivelUncheckedCreateNestedManyWithoutBarbeiroInput
   }
@@ -13510,6 +15171,7 @@ export namespace Prisma {
     ativo?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    acesso?: AcessoEquipeUpdateOneWithoutBarbeiroNestedInput
     barbearia?: BarbeariaUpdateOneRequiredWithoutBarbeirosNestedInput
     servicos?: ServicoUpdateManyWithoutBarbeiroNestedInput
     horarios?: HorarioDisponivelUpdateManyWithoutBarbeiroNestedInput
@@ -13523,6 +15185,7 @@ export namespace Prisma {
     ativo?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    acesso?: AcessoEquipeUncheckedUpdateOneWithoutBarbeiroNestedInput
     servicos?: ServicoUncheckedUpdateManyWithoutBarbeiroNestedInput
     horarios?: HorarioDisponivelUncheckedUpdateManyWithoutBarbeiroNestedInput
   }
@@ -13591,7 +15254,7 @@ export namespace Prisma {
     horario: string
     nomeCliente: string
     telefoneCliente: string
-    status?: string
+    status?: $Enums.StatusAgendamento
     guestTokenHash?: string | null
     lembreteEnviado?: boolean
     barbeariaId: string
@@ -13682,7 +15345,7 @@ export namespace Prisma {
     horario?: StringFieldUpdateOperationsInput | string
     nomeCliente?: StringFieldUpdateOperationsInput | string
     telefoneCliente?: StringFieldUpdateOperationsInput | string
-    status?: StringFieldUpdateOperationsInput | string
+    status?: EnumStatusAgendamentoFieldUpdateOperationsInput | $Enums.StatusAgendamento
     guestTokenHash?: NullableStringFieldUpdateOperationsInput | string | null
     lembreteEnviado?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -13698,7 +15361,7 @@ export namespace Prisma {
     horario?: StringFieldUpdateOperationsInput | string
     nomeCliente?: StringFieldUpdateOperationsInput | string
     telefoneCliente?: StringFieldUpdateOperationsInput | string
-    status?: StringFieldUpdateOperationsInput | string
+    status?: EnumStatusAgendamentoFieldUpdateOperationsInput | $Enums.StatusAgendamento
     guestTokenHash?: NullableStringFieldUpdateOperationsInput | string | null
     lembreteEnviado?: BoolFieldUpdateOperationsInput | boolean
     barbeariaId?: StringFieldUpdateOperationsInput | string
@@ -13714,7 +15377,7 @@ export namespace Prisma {
     horario?: StringFieldUpdateOperationsInput | string
     nomeCliente?: StringFieldUpdateOperationsInput | string
     telefoneCliente?: StringFieldUpdateOperationsInput | string
-    status?: StringFieldUpdateOperationsInput | string
+    status?: EnumStatusAgendamentoFieldUpdateOperationsInput | $Enums.StatusAgendamento
     guestTokenHash?: NullableStringFieldUpdateOperationsInput | string | null
     lembreteEnviado?: BoolFieldUpdateOperationsInput | boolean
     barbeariaId?: StringFieldUpdateOperationsInput | string
@@ -13750,7 +15413,7 @@ export namespace Prisma {
     horario: string
     nomeCliente: string
     telefoneCliente: string
-    status?: string
+    status?: $Enums.StatusAgendamento
     guestTokenHash?: string | null
     lembreteEnviado?: boolean
     userId?: string | null
@@ -13767,6 +15430,7 @@ export namespace Prisma {
     ativo?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    acesso?: AcessoEquipeUpdateOneWithoutBarbeiroNestedInput
     servicos?: ServicoUpdateManyWithoutBarbeiroNestedInput
     horarios?: HorarioDisponivelUpdateManyWithoutBarbeiroNestedInput
     agendamentos?: AgendamentoUpdateManyWithoutBarbeiroNestedInput
@@ -13779,6 +15443,7 @@ export namespace Prisma {
     ativo?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    acesso?: AcessoEquipeUncheckedUpdateOneWithoutBarbeiroNestedInput
     servicos?: ServicoUncheckedUpdateManyWithoutBarbeiroNestedInput
     horarios?: HorarioDisponivelUncheckedUpdateManyWithoutBarbeiroNestedInput
     agendamentos?: AgendamentoUncheckedUpdateManyWithoutBarbeiroNestedInput
@@ -13834,7 +15499,7 @@ export namespace Prisma {
     horario?: StringFieldUpdateOperationsInput | string
     nomeCliente?: StringFieldUpdateOperationsInput | string
     telefoneCliente?: StringFieldUpdateOperationsInput | string
-    status?: StringFieldUpdateOperationsInput | string
+    status?: EnumStatusAgendamentoFieldUpdateOperationsInput | $Enums.StatusAgendamento
     guestTokenHash?: NullableStringFieldUpdateOperationsInput | string | null
     lembreteEnviado?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -13850,7 +15515,7 @@ export namespace Prisma {
     horario?: StringFieldUpdateOperationsInput | string
     nomeCliente?: StringFieldUpdateOperationsInput | string
     telefoneCliente?: StringFieldUpdateOperationsInput | string
-    status?: StringFieldUpdateOperationsInput | string
+    status?: EnumStatusAgendamentoFieldUpdateOperationsInput | $Enums.StatusAgendamento
     guestTokenHash?: NullableStringFieldUpdateOperationsInput | string | null
     lembreteEnviado?: BoolFieldUpdateOperationsInput | boolean
     userId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -13866,7 +15531,7 @@ export namespace Prisma {
     horario?: StringFieldUpdateOperationsInput | string
     nomeCliente?: StringFieldUpdateOperationsInput | string
     telefoneCliente?: StringFieldUpdateOperationsInput | string
-    status?: StringFieldUpdateOperationsInput | string
+    status?: EnumStatusAgendamentoFieldUpdateOperationsInput | $Enums.StatusAgendamento
     guestTokenHash?: NullableStringFieldUpdateOperationsInput | string | null
     lembreteEnviado?: BoolFieldUpdateOperationsInput | boolean
     userId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -13894,6 +15559,8 @@ export namespace Prisma {
     horaFim: string
     almocoInicio?: string | null
     almocoFim?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
   }
 
   export type AgendamentoCreateManyBarbeiroInput = {
@@ -13902,7 +15569,7 @@ export namespace Prisma {
     horario: string
     nomeCliente: string
     telefoneCliente: string
-    status?: string
+    status?: $Enums.StatusAgendamento
     guestTokenHash?: string | null
     lembreteEnviado?: boolean
     userId?: string | null
@@ -13954,6 +15621,8 @@ export namespace Prisma {
     horaFim?: StringFieldUpdateOperationsInput | string
     almocoInicio?: NullableStringFieldUpdateOperationsInput | string | null
     almocoFim?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type HorarioDisponivelUncheckedUpdateWithoutBarbeiroInput = {
@@ -13963,6 +15632,8 @@ export namespace Prisma {
     horaFim?: StringFieldUpdateOperationsInput | string
     almocoInicio?: NullableStringFieldUpdateOperationsInput | string | null
     almocoFim?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type HorarioDisponivelUncheckedUpdateManyWithoutBarbeiroInput = {
@@ -13972,6 +15643,8 @@ export namespace Prisma {
     horaFim?: StringFieldUpdateOperationsInput | string
     almocoInicio?: NullableStringFieldUpdateOperationsInput | string | null
     almocoFim?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type AgendamentoUpdateWithoutBarbeiroInput = {
@@ -13980,7 +15653,7 @@ export namespace Prisma {
     horario?: StringFieldUpdateOperationsInput | string
     nomeCliente?: StringFieldUpdateOperationsInput | string
     telefoneCliente?: StringFieldUpdateOperationsInput | string
-    status?: StringFieldUpdateOperationsInput | string
+    status?: EnumStatusAgendamentoFieldUpdateOperationsInput | $Enums.StatusAgendamento
     guestTokenHash?: NullableStringFieldUpdateOperationsInput | string | null
     lembreteEnviado?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -13996,7 +15669,7 @@ export namespace Prisma {
     horario?: StringFieldUpdateOperationsInput | string
     nomeCliente?: StringFieldUpdateOperationsInput | string
     telefoneCliente?: StringFieldUpdateOperationsInput | string
-    status?: StringFieldUpdateOperationsInput | string
+    status?: EnumStatusAgendamentoFieldUpdateOperationsInput | $Enums.StatusAgendamento
     guestTokenHash?: NullableStringFieldUpdateOperationsInput | string | null
     lembreteEnviado?: BoolFieldUpdateOperationsInput | boolean
     userId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -14012,7 +15685,7 @@ export namespace Prisma {
     horario?: StringFieldUpdateOperationsInput | string
     nomeCliente?: StringFieldUpdateOperationsInput | string
     telefoneCliente?: StringFieldUpdateOperationsInput | string
-    status?: StringFieldUpdateOperationsInput | string
+    status?: EnumStatusAgendamentoFieldUpdateOperationsInput | $Enums.StatusAgendamento
     guestTokenHash?: NullableStringFieldUpdateOperationsInput | string | null
     lembreteEnviado?: BoolFieldUpdateOperationsInput | boolean
     userId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -14028,7 +15701,7 @@ export namespace Prisma {
     horario: string
     nomeCliente: string
     telefoneCliente: string
-    status?: string
+    status?: $Enums.StatusAgendamento
     guestTokenHash?: string | null
     lembreteEnviado?: boolean
     userId?: string | null
@@ -14044,7 +15717,7 @@ export namespace Prisma {
     horario?: StringFieldUpdateOperationsInput | string
     nomeCliente?: StringFieldUpdateOperationsInput | string
     telefoneCliente?: StringFieldUpdateOperationsInput | string
-    status?: StringFieldUpdateOperationsInput | string
+    status?: EnumStatusAgendamentoFieldUpdateOperationsInput | $Enums.StatusAgendamento
     guestTokenHash?: NullableStringFieldUpdateOperationsInput | string | null
     lembreteEnviado?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -14060,7 +15733,7 @@ export namespace Prisma {
     horario?: StringFieldUpdateOperationsInput | string
     nomeCliente?: StringFieldUpdateOperationsInput | string
     telefoneCliente?: StringFieldUpdateOperationsInput | string
-    status?: StringFieldUpdateOperationsInput | string
+    status?: EnumStatusAgendamentoFieldUpdateOperationsInput | $Enums.StatusAgendamento
     guestTokenHash?: NullableStringFieldUpdateOperationsInput | string | null
     lembreteEnviado?: BoolFieldUpdateOperationsInput | boolean
     userId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -14076,7 +15749,7 @@ export namespace Prisma {
     horario?: StringFieldUpdateOperationsInput | string
     nomeCliente?: StringFieldUpdateOperationsInput | string
     telefoneCliente?: StringFieldUpdateOperationsInput | string
-    status?: StringFieldUpdateOperationsInput | string
+    status?: EnumStatusAgendamentoFieldUpdateOperationsInput | $Enums.StatusAgendamento
     guestTokenHash?: NullableStringFieldUpdateOperationsInput | string | null
     lembreteEnviado?: BoolFieldUpdateOperationsInput | boolean
     userId?: NullableStringFieldUpdateOperationsInput | string | null

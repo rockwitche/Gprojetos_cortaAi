@@ -487,7 +487,7 @@ export class AgendarComponent implements OnInit, AfterViewInit, OnDestroy {
   }
 
   get confirmacaoValida(): boolean {
-    return this.nomeCliente.trim().length >= 2 && this.telefoneValido;
+    return this.telefoneValido && (!this.user || this.nomeCliente.trim().length >= 2);
   }
 
   confirmarAgendamento() {
@@ -508,7 +508,7 @@ export class AgendarComponent implements OnInit, AfterViewInit, OnDestroy {
     const payload = {
       data: this.dataSelecionada,
       horario: this.horarioSelecionado,
-      nomeCliente: this.nomeCliente.trim(),
+      nomeCliente: this.nomeCliente.trim() || undefined,
       telefoneCliente: this.telefoneCliente,
       barbeariaId: this.barbearia.id,
       barbeiroId: this.barbeiroSelecionado.id,

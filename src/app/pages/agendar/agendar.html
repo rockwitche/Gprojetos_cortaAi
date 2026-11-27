@@ -307,11 +307,11 @@
           <i class="fas fa-arrow-left"></i> Voltar
         </button>
         <h2><i class="fas fa-user-check"></i> Seus dados</h2>
-        <p class="etapa-subtitulo">Preencha seus dados para confirmar o agendamento</p>
+        <p class="etapa-subtitulo">{{ user ? 'Confira seus dados para confirmar.' : 'Informe seu telefone com DDD para reservar sem criar conta.' }}</p>
 
         <div class="confirmacao-form">
           <div class="form-group">
-            <label for="nomeCliente"><i class="fas fa-user"></i> Seu nome</label>
+            <label for="nomeCliente"><i class="fas fa-user"></i> Seu nome {{ user ? '' : '(opcional)' }}</label>
             <input
               type="text"
               id="nomeCliente"
@@ -367,23 +367,24 @@
         <i class="fas fa-check-circle"></i>
       </div>
       <h2>Agendamento realizado!</h2>
-      <p>Seu agendamento foi realizado com sucesso.</p>
+      @if (!user) { <p>Consulte seu horário neste navegador usando o telefone da reserva.</p> }
       <div class="sucesso-detalhes">
         <p><strong>{{ barbearia?.nome }}</strong></p>
         <p>Barbeiro: {{ barbeiroSelecionado?.nome }}</p>
         <p>Data: {{ getDataFormatada() }} às {{ horarioSelecionado }}</p>
         <p>Serviço: {{ servicoSelecionado?.nome }}</p>
         <p>Valor: R$ {{ servicoSelecionado?.preco?.toFixed(2) }}</p>
-        <p>Cliente: {{ nomeCliente }}</p>
+        @if (nomeCliente) { <p>Cliente: {{ nomeCliente }}</p> }
         <p>Telefone: {{ telefoneCliente }}</p>
       </div>
+      @if (!user) { <a routerLink="/meus-agendamentos">Meus agendamentos</a> }
       @if (user) {
         <button class="btn-primario btn-grande" (click)="fecharSucesso()">
           <i class="fas fa-home"></i> Voltar às barbearias
         </button>
       } @else {
         <button class="btn-primario btn-grande" (click)="fecharSucesso()">
-          <i class="fas fa-home"></i> Voltar ao início
+          <i class="fas fa-home"></i> Voltar às barbearias
         </button>
       }
     </div>

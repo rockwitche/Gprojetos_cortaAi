@@ -4,6 +4,7 @@ import { FormsModule } from '@angular/forms';
 import { Router, RouterLink, ActivatedRoute } from '@angular/router';
 import { HttpClient } from '@angular/common/http';
 import { AuthService } from '../../../auth/auth.service';
+import { EntregaAcessosComponent, type AcessoCriado } from './entrega-acessos/entrega-acessos';
 import * as L from 'leaflet';
 
 interface FotoPreview {
@@ -64,11 +65,37 @@ const DIAS_SEMANA = [
 @Component({
   selector: 'app-barbearia-form',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterLink],
+  imports: [CommonModule, FormsModule, RouterLink, EntregaAcessosComponent],
   templateUrl: './barbearia-form.html',
   styleUrl: './barbearia-form.scss',
 })
 export class BarbeariaFormComponent implements OnInit, AfterViewInit, OnDestroy {
+  acessosCriados: AcessoCriado[] = [];
+  renovandoAcesso = false;
+  private concluirAposEntrega = false;
+
+  gerarAcesso(barbeiro: BarbeiroForm) {
+    if (!barbeiro.id || this.renovandoAcesso || this.carregando) return;
+    if (!confirm('Gerar uma senha provisória para ' + barbeiro.nome + '? A senha e a sessão anteriores serão desativadas.')) return;
+    this.renovandoAcesso = true;
+    this.http.post<Omit<AcessoCriado, 'nome'>>(
+      `${this.apiUrl}/barbearias/${this.barbeariaId}/barbeiros/${barbeiro.id}/acesso`, {},
+    ).subscribe({
+      next: acesso => {
+        this.renovandoAcesso = false;
+        this.acessosCriados = [{ nome: barbeiro.nome, ...acesso }];
+      },
+      error: err => {
+        this.renovandoAcesso = false;
+        this.erro = err.error?.message || 'Não foi possível gerar o acesso.';
+      },
+    });
+  }
+
+  concluirEntrega() {
+    this.acessosCriados = [];
+    if (this.concluirAposEntrega) this.router.navigate(['/dashboard/barbearias']);
+  }
   // Modo edição
   editando = false;
   barbeariaId = '';
@@ -946,6 +973,7 @@ export class BarbeariaFormComponent implements OnInit, AfterViewInit, OnDestroy 
               }).toPromise();
               barbeiroId = res.barbeiro.id;
               barbeiro.id = barbeiroId;
+              this.acessosCriados.push({ nome: barbeiro.nome, ...res.acesso });
             } catch (err: any) {
               const msg = err?.error?.message || 'Erro ao criar barbeiro.';
               if (!errosPlano.includes(msg)) errosPlano.push(msg);
@@ -1025,7 +1053,9 @@ export class BarbeariaFormComponent implements OnInit, AfterViewInit, OnDestroy 
 
       if (errosPlano.length > 0) {
         this.erro = errosPlano.join(' | ');
-        // Não navegar — mostrar o erro pro usuário
+        // Mostrar os erros junto com os acessos já criados.
+      } else if (this.acessosCriados.length) {
+        this.concluirAposEntrega = true;
       } else {
         this.router.navigate(['/dashboard/barbearias']);
       }

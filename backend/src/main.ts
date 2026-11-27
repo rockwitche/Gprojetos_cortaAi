@@ -1,13 +1,16 @@
+import { static as serveStatic } from 'express';
+import { imageRoot } from './media/images';
 import { NestFactory } from '@nestjs/core';
 import { ValidationPipe } from '@nestjs/common';
 import { AppModule } from './app.module.js';
 import cookieParser from 'cookie-parser';
 
-async function bootstrap() {
+export async function createApp() {
   const app = await NestFactory.create(AppModule);
 
   // ── Prefixo global da API ────────────────────────────────────────────────────
   app.setGlobalPrefix('api');
+  app.use('/uploads/images', serveStatic(imageRoot(), { dotfiles: 'deny', fallthrough: false }));
 
   // ── Cookie-parser (necessário para ler cookies HttpOnly do JWT) ──────────────
   app.use(cookieParser());
@@ -30,8 +33,14 @@ async function bootstrap() {
     allowedHeaders: ['Content-Type', 'Authorization'],
   });
 
+  return app;
+}
+
+async function bootstrap() {
+  const app = await createApp();
   const port = process.env.PORT ?? 3000;
   await app.listen(port);
   console.log(`🚀 Backend CortaAí rodando em http://localhost:${port}/api`);
 }
-await bootstrap();
+
+if (require.main === module) void bootstrap();
